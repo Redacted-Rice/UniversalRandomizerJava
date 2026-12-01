@@ -120,14 +120,7 @@ public class LuaRandomizerWrapper {
         // call each modules onLoad function if it has one
         for (Module module : getAvailableModules()) {
             if (module.hasOnLoad()) {
-                try {
-                    moduleExecutor.publishExecutionContext(sharedContext);
-                    module.getOnLoadFunction().call();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    System.err.println("[LuaRandomizerWrapper] Error calling onLoad for module '"
-                            + module.getName() + "': " + e.getMessage());
-                }
+                moduleExecutor.executeOnLoad(module, sharedContext);
             }
         }
     }
