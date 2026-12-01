@@ -2,7 +2,9 @@ package redactedrice.randomizer;
 
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.support.test.EntityType;
 import redactedrice.support.test.TestEntity;
+import redactedrice.support.test.FlagEnum;
 import redactedrice.randomizer.lua.ExecutionResult;
 import redactedrice.randomizer.lua.ExecutionRequest;
 import redactedrice.randomizer.lua.Module;
@@ -40,6 +42,8 @@ public class LuaRandomizerWrapperTest {
         searchPaths.add(modulesPath);
 
         wrapper = new LuaRandomizerWrapper(allowedDirectories, searchPaths);
+        wrapper.registerSharedEnum("EntityType", EntityType.class);
+        IssueTracker.clear();
     }
 
     @Test
@@ -558,6 +562,45 @@ public class LuaRandomizerWrapperTest {
                 ExecutionRequest.forModuleWithSeedOffset(advancedRandomizer.getId(), args2, 0);
         ExecutionResult result2 = wrapper.executeModule(request2, context, TEST_BASE_SEED);
         assertTrue(result2.isSuccess());
+    }
+
+    @Test
+    public void testSharedEnumVisibleAtModuleLoadTime() {
+        String parseTimeModules =
+                new File("src/test/java/redactedrice/support/parse_time_enum_modules")
+                        .getAbsolutePath();
+        List<String> allowedDirectories = new ArrayList<>();
+        allowedDirectories.add(randomizerPath);
+        allowedDirectories.add(parseTimeModules);
+
+        LuaRandomizerWrapper loadWrapper =
+                new LuaRandomizerWrapper(allowedDirectories, List.of(parseTimeModules));
+        loadWrapper.registerSharedEnum("FlagEnum", FlagEnum.class);
+
+        IssueTracker.clear();
+        int loaded = loadWrapper.loadModules();
+        assertEquals(1, loaded);
+        assertFalse(IssueTracker.hasErrors(), () -> String.valueOf(IssueTracker.getErrors()));
+        assertNotNull(loadWrapper.getModule("parse_time_shared_enum"));
+        loadWrapper.requireModulesLoaded();
+    }
+
+    @Test
+    public void testOnLoadFailureSurfacesAsLoadError() {
+        String failureModules =
+                new File("src/test/java/redactedrice/support/onload_failure_modules")
+                        .getAbsolutePath();
+        List<String> allowedDirectories = new ArrayList<>();
+        allowedDirectories.add(randomizerPath);
+        allowedDirectories.add(failureModules);
+
+        LuaRandomizerWrapper loadWrapper =
+                new LuaRandomizerWrapper(allowedDirectories, List.of(failureModules));
+        IssueTracker.clear();
+        loadWrapper.loadModules();
+        assertTrue(IssueTracker.hasErrors());
+        assertThrows(IllegalStateException.class, loadWrapper::requireModulesLoaded);
+        IssueTracker.clear();
     }
 }
 

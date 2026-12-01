@@ -31,6 +31,37 @@ public class ModuleExecutor {
         this.argumentValidator = new ModuleArgumentValidator();
     }
 
+    public void executeOnLoad(Module module, JavaContext javaContext) {
+        if (module == null) {
+            throw new IllegalArgumentException("Module cannot be null");
+        }
+        if (!module.hasOnLoad()) {
+            throw new IllegalArgumentException("Module has no onLoad function");
+        }
+        if (javaContext == null) {
+            throw new IllegalArgumentException("Java context cannot be null");
+        }
+
+        String moduleName = module.getName();
+        String previousModuleName = Logger.getCurrentModuleName();
+        IssueTracker.snapshot();
+        Logger.setCurrentModuleName(moduleName);
+        try {
+            invokeWithTraceback(javaContext, module.getOnLoadFunction(), null);
+        } catch (LuaError e) {
+            String errorMsg = ExecutionErrorFormatter.formatLuaError(module, e);
+            IssueTracker.addError(errorMsg);
+        } catch (Exception e) {
+            e.printStackTrace();
+            String errorMsg = ExecutionErrorFormatter.formatJavaError(module, e);
+            IssueTracker.addError(errorMsg);
+        } finally {
+            IssueTracker.logDeltaSummary("onLoad '" + moduleName + "'");
+            IssueTracker.clearSnapshot();
+            Logger.setCurrentModuleName(previousModuleName);
+        }
+    }
+
     private ExecutionResult executeModule(ExecutionRequest request, Module metadata,
             JavaContext executionContext, int baseSeed) {
         if (metadata == null) {
@@ -189,6 +220,13 @@ public class ModuleExecutor {
 
     private LuaValue executeWithTraceback(Module metadata, JavaContext executionContext,
             LuaTable argsTable) {
+        return invokeWithTraceback(executionContext, metadata.getExecuteFunction(), argsTable);
+    }
+
+    // onLoad and execute both publish context and run through the same xpcall path
+    // when available
+    private LuaValue invokeWithTraceback(JavaContext executionContext, LuaValue function,
+            LuaTable argsTable) {
         publishExecutionContext(executionContext);
         try {
             // get xpcall and debug table from lua sandbox
@@ -200,7 +238,7 @@ public class ModuleExecutor {
                 LuaValue traceback = debug.get("traceback");
                 if (!traceback.isnil()) {
                     // use xpcall wrapper to get better stack traces on errors
-                    return executeWithXpcall(metadata, argsTable, xpcall, traceback);
+                    return invokeWithXpcall(function, argsTable, xpcall, traceback);
                 }
             }
         } catch (Exception e) {
@@ -208,10 +246,13 @@ public class ModuleExecutor {
         }
 
         // run without traceback if xpcall isnt available
-        return metadata.getExecuteFunction().call(argsTable);
+        if (argsTable != null) {
+            return function.call(argsTable);
+        }
+        return function.call();
     }
 
-    private LuaValue executeWithXpcall(Module metadata, LuaTable argsTable, LuaValue xpcall,
+    private LuaValue invokeWithXpcall(LuaValue function, LuaTable argsTable, LuaValue xpcall,
             LuaValue traceback) {
         // make an error handler that captures the full stack trace
         // the 2 skips the error handler and xpcall frames
@@ -223,8 +264,13 @@ public class ModuleExecutor {
         };
 
         // call the lua function through xpcall so we catch errors
-        Varargs result = xpcall.invoke(new LuaValue[] {metadata.getExecuteFunction(), errorHandler,
-                argsTable});
+        LuaValue[] xpcallArgs;
+        if (argsTable != null) {
+            xpcallArgs = new LuaValue[] { function, errorHandler, argsTable };
+        } else {
+            xpcallArgs = new LuaValue[] { function, errorHandler };
+        }
+        Varargs result = xpcall.invoke(xpcallArgs);
 
         // first return is success boolean
         if (!result.arg1().checkboolean()) {
@@ -240,8 +286,7 @@ public class ModuleExecutor {
     private void setSeedInLua(int seed) {
         try {
             // load the randomizer module
-            LuaValue randomizer =
-                    sandbox.getGlobals().get("require").call(LuaValue.valueOf("randomizer"));
+            LuaValue randomizer = sandbox.getGlobals().get("require").call(LuaValue.valueOf("randomizer"));
             // set the seed for random number generation
             randomizer.get("setSeed").call(LuaValue.valueOf(seed));
         } catch (Exception e) {
@@ -283,7 +328,8 @@ public class ModuleExecutor {
                 continue;
             }
 
-            // Execute the module with the request (seed is resolved from metadata if needed)
+            // Execute the module with the request (seed is resolved from metadata if
+            // needed)
             ExecutionResult result = executeModule(module, executionContext, preModuleScripts,
                     postModuleScripts, request, baseSeed);
             execResults.add(result);
