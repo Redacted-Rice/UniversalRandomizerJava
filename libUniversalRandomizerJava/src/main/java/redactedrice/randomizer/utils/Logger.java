@@ -332,19 +332,19 @@ public class Logger {
 
             String value = "";
             switch (placeholder) {
-                case "LEVEL":
+                case "LEVEL" :
                     value = levelStr;
                     break;
-                case "TIMESTAMP":
+                case "TIMESTAMP" :
                     value = timestamp;
                     break;
-                case "MODULE":
+                case "MODULE" :
                     value = moduleName;
                     break;
-                case "MESSAGE":
+                case "MESSAGE" :
                     value = message;
                     break;
-                default:
+                default :
                     value = "";
             }
 

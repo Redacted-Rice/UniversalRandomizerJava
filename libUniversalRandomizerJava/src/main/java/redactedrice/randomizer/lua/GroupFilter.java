@@ -1,10 +1,10 @@
 package redactedrice.randomizer.lua;
 
-import redactedrice.randomizer.utils.Logger;
-
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+
+import redactedrice.randomizer.utils.Logger;
 
 // Filters modules based on their group metadata
 public class GroupFilter implements ModuleFilter {

@@ -282,19 +282,19 @@ public class TypeDefinition {
     @Override
     public String toString() {
         switch (baseType) {
-            case STRING:
+            case STRING :
                 return "String";
-            case INTEGER:
+            case INTEGER :
                 return "Integer";
-            case DOUBLE:
+            case DOUBLE :
                 return "Double";
-            case BOOLEAN:
+            case BOOLEAN :
                 return "Boolean";
-            case ENUM:
+            case ENUM :
                 return "Enum<" + enumName + ">";
-            case LIST:
+            case LIST :
                 return "List<" + elementType + ">";
-            case TABLE:
+            case TABLE :
                 String tableDesc = "Table<" + keyType + ", " + valueType + ">";
                 if (!fixedKeys.isEmpty()) {
                     tableDesc += " fixedKeys=" + fixedKeys;
@@ -303,10 +303,10 @@ public class TypeDefinition {
                     tableDesc += " fixedValues=" + fixedValues.keySet();
                 }
                 return tableDesc;
-            case TUPLE:
+            case TUPLE :
                 return "Tuple<" + tupleFields.get(0).type() + ", " + tupleFields.get(1).type()
                         + ">";
-            default:
+            default :
                 return "Unknown";
         }
     }

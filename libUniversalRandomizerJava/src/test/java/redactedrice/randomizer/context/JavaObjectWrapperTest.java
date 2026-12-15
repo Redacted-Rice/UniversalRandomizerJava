@@ -1,16 +1,15 @@
 package redactedrice.randomizer.context;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
-
 import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
-
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -142,8 +141,7 @@ public class JavaObjectWrapperTest {
 
     @Test
     public void luaToStringOnWrapperUsesJavaToString() {
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         LuaSandbox sandbox = new LuaSandbox(List.of(randomizerPath));
         JavaContext context = new JavaContext();
         context.register("tagged", new Labeled("alpha"));
@@ -155,8 +153,7 @@ public class JavaObjectWrapperTest {
 
     @Test
     public void urcAsTableKeyStringifiesWrapperViaJavaToString() {
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         LuaSandbox sandbox = new LuaSandbox(List.of(randomizerPath));
         JavaContext context = new JavaContext();
         context.register("tagged", new Labeled("beta"));
@@ -332,7 +329,8 @@ public class JavaObjectWrapperTest {
     }
 
     enum Kind {
-        FIRE, WATER
+        FIRE,
+        WATER
     }
 
     static class TypedItem {

@@ -1,16 +1,16 @@
 package redactedrice.randomizer.lua.arguments;
 
-import redactedrice.randomizer.context.EnumRegistry;
-import redactedrice.randomizer.context.EnumDefinition;
-import redactedrice.randomizer.utils.LuaJavaConverter;
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-
 import java.util.*;
 
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.context.EnumDefinition;
+import redactedrice.randomizer.context.EnumRegistry;
+import redactedrice.randomizer.utils.LuaJavaConverter;
+
 /**
- * Converts and validates argument values based on their type definitions. Handles type conversion
- * from Lua or Java for parsing and passing arguments
+ * Converts and validates argument values based on their type definitions. Handles type conversion from Lua or Java for
+ * parsing and passing arguments
  */
 public class ArgumentConverter {
     public static Object convertAndValidate(Object value, TypeDefinition typeDef,
@@ -45,34 +45,34 @@ public class ArgumentConverter {
             EnumRegistry enumRegistry) {
         // call the right converter based on type
         switch (typeDef.getBaseType()) {
-            case STRING:
+            case STRING :
                 return convertToString(value);
 
-            case INTEGER:
+            case INTEGER :
                 return convertToInteger(value);
 
-            case DOUBLE:
+            case DOUBLE :
                 return convertToDouble(value);
 
-            case BOOLEAN:
+            case BOOLEAN :
                 return convertToBoolean(value);
 
-            case ENUM:
+            case ENUM :
                 // need enum registry to look up valid enum values
                 return convertToEnum(value, typeDef.getEnumName(), enumRegistry);
 
-            case LIST:
+            case LIST :
                 // recursively convert each element
                 return convertToList(value, typeDef.getElementType(), enumRegistry);
 
-            case TABLE:
+            case TABLE :
                 // recursively convert keys and values
                 return convertToTable(value, typeDef, enumRegistry);
 
-            case TUPLE:
+            case TUPLE :
                 return convertToTuple(value, typeDef.getTupleFields(), enumRegistry);
 
-            default:
+            default :
                 throw new IllegalArgumentException("Unknown type: " + typeDef.getBaseType());
         }
     }
@@ -228,8 +228,7 @@ public class ArgumentConverter {
             Map<?, ?> sourceMap = (Map<?, ?>) value;
             for (Map.Entry<?, ?> entry : sourceMap.entrySet()) {
                 Object convertedKey = convertAndValidate(entry.getKey(), keyType, enumRegistry);
-                Object convertedValue =
-                        convertAndValidate(entry.getValue(), valueType, enumRegistry);
+                Object convertedValue = convertAndValidate(entry.getValue(), valueType, enumRegistry);
                 entries.add(Map.entry(convertedKey, convertedValue));
             }
         } else if (value instanceof LuaTable) {
@@ -321,7 +320,8 @@ public class ArgumentConverter {
         }
 
         Object converted0 = convertAndValidate(field0Raw, field0.type(), enumRegistry);
-        Object converted1 = field1Raw == null ? null
+        Object converted1 = field1Raw == null
+                ? null
                 : convertAndValidate(field1Raw, field1.type(), enumRegistry);
         return TupleEntry.of(fields, converted0, converted1);
     }

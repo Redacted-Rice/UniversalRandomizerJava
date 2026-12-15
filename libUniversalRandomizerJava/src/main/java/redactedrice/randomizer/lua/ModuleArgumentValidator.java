@@ -1,11 +1,11 @@
 package redactedrice.randomizer.lua;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import redactedrice.randomizer.context.EnumRegistry;
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.lua.arguments.ArgumentDefinition;
-
-import java.util.HashMap;
-import java.util.Map;
 
 // Validates module arguments against their definitions
 public class ModuleArgumentValidator {
@@ -24,8 +24,7 @@ public class ModuleArgumentValidator {
         }
 
         // need enum registry for validating enum arguments
-        EnumRegistry enumRegistry =
-                executionContext != null ? executionContext.getEnumRegistry() : null;
+        EnumRegistry enumRegistry = executionContext != null ? executionContext.getEnumRegistry() : null;
 
         // go through each argument the module expects
         for (ArgumentDefinition argDef : module.getArguments()) {

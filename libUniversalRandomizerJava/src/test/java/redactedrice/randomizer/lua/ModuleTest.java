@@ -1,5 +1,7 @@
 package redactedrice.randomizer.lua;
 
+import java.util.*;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaValue;
@@ -7,7 +9,6 @@ import org.luaj.vm2.lib.ZeroArgFunction;
 import redactedrice.randomizer.lua.arguments.ArgumentDefinition;
 import redactedrice.randomizer.lua.arguments.TypeDefinition;
 import redactedrice.randomizer.lua.dynamicVar.DynamicVar;
-import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -149,8 +150,8 @@ public class ModuleTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> metadata.getRequires().put("NewProgram", "1.0.0"));
         assertThrows(UnsupportedOperationException.class, () -> metadata.getGroups().add("new"));
-        assertThrows(UnsupportedOperationException.class, () -> metadata.getArguments()
-                .add(new ArgumentDefinition("arg2", TypeDefinition.integer(), null)));
+        assertThrows(UnsupportedOperationException.class,
+                () -> metadata.getArguments().add(new ArgumentDefinition("arg2", TypeDefinition.integer(), null)));
         assertThrows(UnsupportedOperationException.class, () -> metadata.getProvides().add(
                 new DynamicVar("other", "integer")));
         assertThrows(UnsupportedOperationException.class,
@@ -277,12 +278,11 @@ public class ModuleTest {
     @Test
     public void testToString() {
         LuaFunction executeFunc = createMockFunction();
-        Module metadata =
-                buildModule(TEST_ID, TEST_NAME, "Description", setOf("gameplay", "stats"),
-                        Arrays.asList(
-                                new ArgumentDefinition("arg1", TypeDefinition.string(), null)),
-                        executeFunc, null, "/path/to/module.lua", 5, true, true, null, "TestAuthor",
-                        "0.1", null, null, null, null, null, null);
+        Module metadata = buildModule(TEST_ID, TEST_NAME, "Description", setOf("gameplay", "stats"),
+                Arrays.asList(
+                        new ArgumentDefinition("arg1", TypeDefinition.string(), null)),
+                executeFunc, null, "/path/to/module.lua", 5, true, true, null, "TestAuthor",
+                "0.1", null, null, null, null, null, null);
 
         String str = metadata.toString();
         assertTrue(str.contains("Module"));

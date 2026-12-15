@@ -1,10 +1,10 @@
 package redactedrice.randomizer.lua.arguments;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,8 +23,7 @@ public class ArgumentParserTest {
         argsTable.set(1, argTable);
         moduleTable.set("arguments", argsTable);
 
-        List<ArgumentDefinition> arguments =
-                ArgumentParser.parseArgumentsFromTable(moduleTable, "test.lua");
+        List<ArgumentDefinition> arguments = ArgumentParser.parseArgumentsFromTable(moduleTable, "test.lua");
         assertNotNull(arguments);
         assertEquals(1, arguments.size());
         assertEquals("grouping", arguments.get(0).getName());

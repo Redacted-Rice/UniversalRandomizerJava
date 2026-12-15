@@ -3,23 +3,23 @@ local raw_pairs = pairs
 local raw_ipairs = ipairs
 
 function pairs(t)
-	local mt = getmetatable(t)
-	if mt ~= nil then
-		local iterator = mt.__pairs
-		if iterator ~= nil then
-			return iterator(t)
-		end
-	end
-	return raw_pairs(t)
+    local mt = getmetatable(t)
+    if mt ~= nil then
+        local iterator = mt.__pairs
+        if iterator ~= nil then
+            return iterator(t)
+        end
+    end
+    return raw_pairs(t)
 end
 
 function ipairs(t)
-	local mt = getmetatable(t)
-	if mt ~= nil then
-		local iterator = mt.__ipairs
-		if iterator ~= nil then
-			return iterator(t)
-		end
-	end
-	return raw_ipairs(t)
+    local mt = getmetatable(t)
+    if mt ~= nil then
+        local iterator = mt.__ipairs
+        if iterator ~= nil then
+            return iterator(t)
+        end
+    end
+    return raw_ipairs(t)
 end

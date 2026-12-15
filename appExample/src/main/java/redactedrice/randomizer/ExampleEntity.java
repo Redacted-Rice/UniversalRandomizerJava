@@ -46,9 +46,9 @@ public class ExampleEntity {
     int defense;
 
     private int numTags;
-    private final Tag[] tags = { new Tag(), new Tag(), new Tag() };
+    private final Tag[] tags = {new Tag(), new Tag(), new Tag()};
     private int rankCounts;
-    private final Tag[] ranks = { new Tag(), new Tag(), new Tag() };
+    private final Tag[] ranks = {new Tag(), new Tag(), new Tag()};
     private final Map<String, Integer> perkRanks = new LinkedHashMap<>();
 
     public ExampleEntity(String name, ExampleEntityType type, int health, double damage, int speed,

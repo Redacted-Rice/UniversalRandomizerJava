@@ -1,10 +1,9 @@
 package redactedrice.randomizer.lua.arguments;
 
-import org.junit.jupiter.api.Test;
-
 import java.util.Arrays;
 import java.util.Map;
 
+import org.junit.jupiter.api.Test;
 import redactedrice.randomizer.context.EnumDefinition;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -77,8 +76,7 @@ public class ArgumentConstraintTest {
 
     @Test
     public void testEnumExclusions() {
-        ArgumentConstraint constraint =
-                ArgumentConstraint.enumExclusions(Arrays.asList("COLORLESS", "UNUSED_TYPE"));
+        ArgumentConstraint constraint = ArgumentConstraint.enumExclusions(Arrays.asList("COLORLESS", "UNUSED_TYPE"));
         assertEquals(ConstraintType.ENUM, constraint.getType());
         assertEquals(2, constraint.getExcludedValues().size());
         assertTrue(constraint.validate("FIRE", ArgumentType.ENUM));
@@ -96,8 +94,7 @@ public class ArgumentConstraintTest {
                 Map.of("FIRE", 0, "WATER", 1, "COLORLESS", 2), null,
                 Map.of("FIRE", "Fire", "WATER", "Water", "COLORLESS", "Colorless"));
 
-        ArgumentConstraint byDisplay =
-                ArgumentConstraint.enumExclusions(Arrays.asList("Colorless", "fire"));
+        ArgumentConstraint byDisplay = ArgumentConstraint.enumExclusions(Arrays.asList("Colorless", "fire"));
         assertFalse(byDisplay.validate("COLORLESS", ArgumentType.ENUM, enumDef));
         assertFalse(byDisplay.validate("FIRE", ArgumentType.ENUM, enumDef));
         assertTrue(byDisplay.validate("WATER", ArgumentType.ENUM, enumDef));

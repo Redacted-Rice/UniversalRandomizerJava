@@ -16,13 +16,13 @@ public final class UniversalRandomizerVersions {
     public static final String JAVA_KEY = "UniversalRandomizerJava";
     public static final String CORE_KEY = "UniversalRandomizerCore";
 
-    private static final Pattern CORE_VERSION_PATTERN =
-            Pattern.compile("randomizer\\._VERSION\\s*=\\s*\"([^\"]+)\"");
+    private static final Pattern CORE_VERSION_PATTERN = Pattern.compile("randomizer\\._VERSION\\s*=\\s*\"([^\"]+)\"");
 
     public static final String JAVA_VERSION = loadJavaVersion();
     public static final String CORE_VERSION = loadCoreVersion();
 
-    private UniversalRandomizerVersions() {}
+    private UniversalRandomizerVersions() {
+    }
 
     /**
      * Registers optional library platform requirements on the given context.
@@ -38,8 +38,7 @@ public final class UniversalRandomizerVersions {
     }
 
     private static String loadCoreVersion() {
-        try (InputStream input =
-                UniversalRandomizerVersions.class.getResourceAsStream("/randomizer/init.lua")) {
+        try (InputStream input = UniversalRandomizerVersions.class.getResourceAsStream("/randomizer/init.lua")) {
             if (input == null) {
                 throw new IllegalStateException(
                         "Missing randomizer/init.lua on classpath; run a Gradle build first.");

@@ -20,7 +20,8 @@ import redactedrice.randomizer.utils.IssueTracker;
 public final class ExampleScriptTestRunner {
     public static final String SCRIPT_TESTS_DIR_NAME = "script_tests";
 
-    private ExampleScriptTestRunner() {}
+    private ExampleScriptTestRunner() {
+    }
 
     public static boolean handles(String[] args) {
         return ScriptTestCli.handles(args);
@@ -63,8 +64,7 @@ public final class ExampleScriptTestRunner {
         @Override
         public void assertExpect(ScriptTestCase testCase, JavaContext context) {
             String label = testCase.displayName();
-            List<Map<String, Object>> expect =
-                    ScriptTestValues.listOfMaps(testCase.data().get("expect"), "expect");
+            List<Map<String, Object>> expect = ScriptTestValues.listOfMaps(testCase.data().get("expect"), "expect");
             @SuppressWarnings("unchecked")
             List<ExampleEntity> entities = (List<ExampleEntity>) context.get("entitiesModified");
             @SuppressWarnings("unchecked")
@@ -94,8 +94,7 @@ public final class ExampleScriptTestRunner {
                 List<Map<String, Object>> specs) {
             List<ExampleEntity> entities = new ArrayList<>();
             for (Map<String, Object> spec : specs) {
-                ExampleEntity entity =
-                        new ExampleEntity("Unnamed", ExampleEntityType.WARRIOR, 100, 10.0, 10, 10);
+                ExampleEntity entity = new ExampleEntity("Unnamed", ExampleEntityType.WARRIOR, 100, 10.0, 10, 10);
                 ScriptTestFields.apply(context, entity, spec);
                 if (entity.getName() == null || entity.getName().isBlank()) {
                     throw new IllegalArgumentException("Entity spec needs a name");

@@ -1,13 +1,13 @@
 package redactedrice.randomizer.utils;
 
+import java.util.*;
+
 import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 import redactedrice.randomizer.context.EnumDefinition;
 import redactedrice.randomizer.context.JavaObjectWrapper;
-
-import java.util.*;
 
 public class LuaJavaConverter {
 
@@ -159,7 +159,7 @@ public class LuaJavaConverter {
     private static LuaValue toNamedEnumLuaValue(Class<? extends Enum<?>> enumClass, String value) {
         if (enumClass != null) {
             try {
-                @SuppressWarnings({ "unchecked", "rawtypes" })
+                @SuppressWarnings({"unchecked", "rawtypes"})
                 Enum<?> constant = Enum.valueOf((Class) enumClass, value);
                 return CoerceJavaToLua.coerce(constant);
             } catch (IllegalArgumentException ignored) {

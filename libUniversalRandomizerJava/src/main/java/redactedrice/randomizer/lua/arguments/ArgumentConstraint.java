@@ -1,9 +1,9 @@
 package redactedrice.randomizer.lua.arguments;
 
-import redactedrice.randomizer.context.EnumDefinition;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import redactedrice.randomizer.context.EnumDefinition;
 
 // holds constraints on argument values like ranges or allowed values
 public class ArgumentConstraint {
@@ -70,11 +70,11 @@ public class ArgumentConstraint {
 
         // validate based on constraint type
         switch (type) {
-            case ANY:
+            case ANY :
                 // no constraints everything is valid
                 return true;
 
-            case RANGE:
+            case RANGE :
                 // numeric range check
                 if (!(value instanceof Number)) {
                     return false;
@@ -82,7 +82,7 @@ public class ArgumentConstraint {
                 double numValue = ((Number) value).doubleValue();
                 return numValue >= min && numValue <= max;
 
-            case DISCRETE_RANGE:
+            case DISCRETE_RANGE :
                 // numeric range with step like 0, 5, 10, 15
                 if (!(value instanceof Number)) {
                     return false;
@@ -97,7 +97,7 @@ public class ArgumentConstraint {
                 // use small epsilon for floating point comparison
                 return Math.abs(remainder) < 0.0001 || Math.abs(remainder - step) < 0.0001;
 
-            case ENUM:
+            case ENUM :
                 if (allowedValues != null && !allowedValues.isEmpty()) {
                     boolean allowed = false;
                     for (Object candidate : allowedValues) {
@@ -119,7 +119,7 @@ public class ArgumentConstraint {
                 }
                 return true;
 
-            default:
+            default :
                 return false;
         }
     }
@@ -174,13 +174,13 @@ public class ArgumentConstraint {
 
     public String getDescription() {
         switch (type) {
-            case ANY:
+            case ANY :
                 return "any value";
-            case RANGE:
+            case RANGE :
                 return String.format("range [%.2f, %.2f]", min, max);
-            case DISCRETE_RANGE:
+            case DISCRETE_RANGE :
                 return String.format("discrete range [%.2f, %.2f] with step %.2f", min, max, step);
-            case ENUM:
+            case ENUM :
                 StringBuilder description = new StringBuilder();
                 if (allowedValues != null && !allowedValues.isEmpty()) {
                     description.append("one of: ").append(allowedValues);
@@ -195,7 +195,7 @@ public class ArgumentConstraint {
                     return "enum values";
                 }
                 return description.toString();
-            default:
+            default :
                 return "unknown constraint";
         }
     }

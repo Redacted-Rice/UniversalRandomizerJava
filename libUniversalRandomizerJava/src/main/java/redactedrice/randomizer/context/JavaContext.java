@@ -1,14 +1,14 @@
 package redactedrice.randomizer.context;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.TwoArgFunction;
 import redactedrice.randomizer.utils.LuaJavaConverter;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 // wrapper for java objects to pass to lua execution context
 // lets lua scripts access and modify registered java objects
@@ -47,8 +47,7 @@ public class JavaContext {
     }
 
     /**
-     * Copies config entries from source when this context has no value for that
-     * key.
+     * Copies config entries from source when this context has no value for that key.
      */
     public void mergeConfigFrom(JavaContext source) {
         if (source == null) {

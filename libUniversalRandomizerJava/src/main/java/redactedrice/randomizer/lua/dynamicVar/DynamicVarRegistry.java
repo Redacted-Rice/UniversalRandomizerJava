@@ -11,9 +11,8 @@ import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRepository;
 
 /**
- * Load time registry of declared providers and consumer needs. metadata only.
- * built in two passes
- * so provider collection finishes before any need is checked.
+ * Load time registry of declared providers and consumer needs. metadata only. built in two passes so provider
+ * collection finishes before any need is checked.
  */
 public final class DynamicVarRegistry {
     private List<DynamicVarProvide> allProviders = List.of();
@@ -34,8 +33,7 @@ public final class DynamicVarRegistry {
             for (DynamicVar provide : module.getProvides()) {
                 DynamicVarProvide provider = new DynamicVarProvide(module, provide);
                 nextProviders.add(provider);
-                nextProvidersByName.computeIfAbsent(provide.getName(), ignored -> new ArrayList<>())
-                        .add(provider);
+                nextProvidersByName.computeIfAbsent(provide.getName(), ignored -> new ArrayList<>()).add(provider);
             }
         }
 

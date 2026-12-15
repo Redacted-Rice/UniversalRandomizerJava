@@ -1,7 +1,8 @@
 package redactedrice.randomizer.context.testsupport;
 
 public enum StaticMethodsTestEnum {
-    A, B;
+    A,
+    B;
 
     public static String join(StaticMethodsTestEnum left, StaticMethodsTestEnum right) {
         return left.name() + "+" + right.name();

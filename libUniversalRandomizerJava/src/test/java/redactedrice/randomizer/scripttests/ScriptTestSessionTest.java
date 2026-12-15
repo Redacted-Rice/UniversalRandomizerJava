@@ -1,9 +1,5 @@
 package redactedrice.randomizer.scripttests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,11 +11,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import redactedrice.randomizer.LuaRandomizerWrapper;
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.utils.IssueTracker;
 import redactedrice.support.test.TestEntity;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScriptTestSessionTest {
 
@@ -28,8 +27,7 @@ class ScriptTestSessionTest {
     @BeforeEach
     void setUp() {
         String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
-        String modulesPath = new File("src/test/java/redactedrice/support/lua_modules")
-                .getAbsolutePath();
+        String modulesPath = new File("src/test/java/redactedrice/support/lua_modules").getAbsolutePath();
         wrapper = new LuaRandomizerWrapper(
                 List.of(randomizerPath, modulesPath),
                 List.of(modulesPath));
@@ -62,8 +60,7 @@ class ScriptTestSessionTest {
             public void assertExpect(ScriptTestCase testCase, JavaContext context) {
                 asserted.set(true);
                 TestEntity entity = (TestEntity) context.get("entity");
-                Map<String, Object> expect =
-                        ScriptTestValues.optionalMap(testCase.data().get("expect"));
+                Map<String, Object> expect = ScriptTestValues.optionalMap(testCase.data().get("expect"));
                 assertEquals(expect.get("health"), entity.getHealth());
                 assertEquals(((Number) expect.get("damage")).doubleValue(), entity.getDamage(),
                         0.001);

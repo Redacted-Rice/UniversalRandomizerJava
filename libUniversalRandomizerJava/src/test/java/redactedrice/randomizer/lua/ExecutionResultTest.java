@@ -12,8 +12,7 @@ class ExecutionResultTest {
     @Test
     void successCapturesResultAndSeed() {
         LuaValue luaValue = LuaString.valueOf("success");
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 100);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 100);
         ExecutionResult execResult = ExecutionResult.success(request, 12445, luaValue);
 
         assertEquals("TestModule", execResult.getModuleId());
@@ -22,10 +21,8 @@ class ExecutionResultTest {
         assertEquals(luaValue, execResult.getResult());
         assertEquals(12445, execResult.getSeedUsed());
 
-        ExecutionRequest nullResultRequest =
-                ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 50);
-        ExecutionResult nullResult =
-                ExecutionResult.success(nullResultRequest, 12395, null);
+        ExecutionRequest nullResultRequest = ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 50);
+        ExecutionResult nullResult = ExecutionResult.success(nullResultRequest, 12395, null);
         assertNull(nullResult.getResult());
         assertEquals(12395, nullResult.getSeedUsed());
     }
@@ -44,16 +41,14 @@ class ExecutionResultTest {
 
     @Test
     void toStringReflectsOutcome() {
-        ExecutionRequest successRequest =
-                ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 10);
+        ExecutionRequest successRequest = ExecutionRequest.forModuleWithSeedOffset("TestModule", null, 10);
         ExecutionResult success = ExecutionResult.success(successRequest, 12355, null);
         String successText = success.toString();
         assertTrue(successText.contains("TestModule"));
         assertTrue(successText.contains("success=true"));
         assertTrue(successText.contains("seed=12355"));
 
-        ExecutionRequest failureRequest =
-                ExecutionRequest.forModuleWithSeedOffset("BrokenModule", null, 0);
+        ExecutionRequest failureRequest = ExecutionRequest.forModuleWithSeedOffset("BrokenModule", null, 0);
         ExecutionResult failure = ExecutionResult.scriptFailure(failureRequest, "Test error");
         String failureText = failure.toString();
         assertTrue(failureText.contains("BrokenModule"));

@@ -1,21 +1,20 @@
 package redactedrice.randomizer;
 
-import redactedrice.randomizer.example.ExampleEntityType;
-import redactedrice.randomizer.example.ItemRarity;
-import redactedrice.randomizer.context.EnumDefinition;
-import redactedrice.randomizer.context.JavaContext;
-import redactedrice.randomizer.LuaRandomizerWrapper;
-import redactedrice.randomizer.lua.ExecutionResult;
-import redactedrice.randomizer.lua.ExecutionRequest;
-import redactedrice.randomizer.lua.requirements.CoreRequirements;
-import redactedrice.randomizer.utils.RandomizerBundledResources;
-import redactedrice.randomizer.utils.LogLevel;
-import redactedrice.randomizer.utils.Logger;
-import redactedrice.randomizer.utils.IssueTracker;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.*;
+
+import redactedrice.randomizer.context.EnumDefinition;
+import redactedrice.randomizer.context.JavaContext;
+import redactedrice.randomizer.example.ExampleEntityType;
+import redactedrice.randomizer.example.ItemRarity;
+import redactedrice.randomizer.lua.ExecutionRequest;
+import redactedrice.randomizer.lua.ExecutionResult;
+import redactedrice.randomizer.lua.requirements.CoreRequirements;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.randomizer.utils.LogLevel;
+import redactedrice.randomizer.utils.Logger;
+import redactedrice.randomizer.utils.RandomizerBundledResources;
 
 // example app showing how to use the lua randomizer wrapper
 public class ExampleApp {
@@ -160,10 +159,9 @@ public class ExampleApp {
 
         System.out.println("\n=== EXECUTING RANDOMIZATION SCRIPTS ===\n");
 
-        String[] scriptNames =
-                {"01_shuffle_health_pool", "02_randomize_entity_types", "03_grouped_speed_by_type",
-                        "04_grouped_stats_by_type", "05_shuffle_items_by_rarity",
-                        "06_assign_starting_item_rarity", "07_assign_starting_item_from_rarity"};
+        String[] scriptNames = {"01_shuffle_health_pool", "02_randomize_entity_types", "03_grouped_speed_by_type",
+                "04_grouped_stats_by_type", "05_shuffle_items_by_rarity",
+                "06_assign_starting_item_rarity", "07_assign_starting_item_from_rarity"};
 
         // create some arguements for the scripts. In a real apploication these would be provided
         // by the user or a config file or something like that
@@ -209,8 +207,7 @@ public class ExampleApp {
         speedClassPools.put(SPEED_CLASS_AVERAGE, Arrays.asList(9, 10, 11, 12));
         speedClassPools.put(SPEED_CLASS_FAST, Arrays.asList(13, 14, 15, 16));
         module3Args.put("speedClassPools", speedClassPools);
-        executionRequests
-                .add(ExecutionRequest.forModuleWithSeedOffset(scriptNames[2], module3Args, 56));
+        executionRequests.add(ExecutionRequest.forModuleWithSeedOffset(scriptNames[2], module3Args, 56));
 
         // Module 4 uses module default seed; module 5 keeps an explicit offset override. Both have
         // no args
@@ -230,16 +227,14 @@ public class ExampleApp {
             weightedPool.add(ItemRarity.RARE);
         weightedPool.add(ItemRarity.LEGENDARY);
         module6Args.put("weightedRarityPool", weightedPool);
-        executionRequests
-                .add(ExecutionRequest.forModule(wrapper.getModule(scriptNames[5]), module6Args));
+        executionRequests.add(ExecutionRequest.forModule(wrapper.getModule(scriptNames[5]), module6Args));
         executionRequests.add(ExecutionRequest.forModule(wrapper.getModule(scriptNames[6]), null));
 
         // Execute all modules with their respective arguments. Pre and post scripts will run
         // automatically for these.
         // This does it in batch but you can also run one by one if preferred. See functional
         // tests for an example of that
-        List<ExecutionResult> results =
-                wrapper.executeModules(executionRequests, executionContext, 12345);
+        List<ExecutionResult> results = wrapper.executeModules(executionRequests, executionContext, 12345);
 
         // Print the results (logs and errors)
         for (int i = 0; i < results.size(); i++) {
@@ -277,8 +272,7 @@ public class ExampleApp {
         requirements.addCoreRequirement(ExampleAppVersion.PLATFORM_KEY, ExampleAppVersion.VERSION,
                 true);
         UniversalRandomizerVersions.addTo(requirements);
-        LuaRandomizerWrapper wrapper =
-                LuaRandomizerWrapper.forApp(randomizerDir, modulesDir, requirements);
+        LuaRandomizerWrapper wrapper = LuaRandomizerWrapper.forApp(randomizerDir, modulesDir, requirements);
         registerSharedEnums(wrapper);
         return wrapper;
     }

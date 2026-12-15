@@ -8,12 +8,11 @@ import redactedrice.randomizer.lua.dynamicVar.DynamicVarValidator;
 import redactedrice.randomizer.utils.IssueTracker;
 
 /**
- * Ordered run plan for a randomize batch or module only call. Built from the registry and request
- * list. Used to validate provides/needs execution order (metadata only, not Lua values) and to
- * drive batch execution.
+ * Ordered run plan for a randomize batch or module only call. Built from the registry and request list. Used to
+ * validate provides/needs execution order (metadata only, not Lua values) and to drive batch execution.
  *
- * Hosts that add actions incrementally can rebuild with forRandomizeBatch as the list grows and
- * call validate before running.
+ * Hosts that add actions incrementally can rebuild with forRandomizeBatch as the list grows and call validate before
+ * running.
  */
 public final class ExecutionPlan {
     private final List<Module> preRandomizeScripts;
@@ -64,8 +63,7 @@ public final class ExecutionPlan {
 
     public static List<Issue> collectDynamicVarExecutionIssues(ModuleRegistry moduleRegistry,
             List<ExecutionRequest> requests) {
-        return DynamicVarValidator
-                .validateExecutionPlan(buildRandomizeBatch(moduleRegistry, requests), null);
+        return DynamicVarValidator.validateExecutionPlan(buildRandomizeBatch(moduleRegistry, requests), null);
     }
 
     static ExecutionPlan buildRandomizeBatch(ModuleRegistry moduleRegistry,

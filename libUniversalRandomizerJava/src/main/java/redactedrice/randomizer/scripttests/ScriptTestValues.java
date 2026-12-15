@@ -16,7 +16,8 @@ public final class ScriptTestValues {
             "accessType", "getter", "setter", "pre", "post"
     };
 
-    private ScriptTestValues() {}
+    private ScriptTestValues() {
+    }
 
     public static final class ListFieldSpec {
         private final AccessType accessType;

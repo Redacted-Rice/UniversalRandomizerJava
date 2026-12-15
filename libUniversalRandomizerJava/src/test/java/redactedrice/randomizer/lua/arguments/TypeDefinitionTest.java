@@ -2,8 +2,6 @@ package redactedrice.randomizer.lua.arguments;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TypeDefinitionTest {
@@ -100,8 +98,7 @@ public class TypeDefinitionTest {
         assertEquals("Enum<TestEnum>", TypeDefinition.enumType("TestEnum").toString());
         assertEquals("List<String>", TypeDefinition.listOf(TypeDefinition.string()).toString());
         assertEquals("Table<String, Integer>",
-                TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer())
-                        .toString());
+                TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer()).toString());
     }
 
     @Test
@@ -112,8 +109,7 @@ public class TypeDefinitionTest {
         assertTrue(TypeDefinition.bool().isPrimitive());
         assertFalse(TypeDefinition.enumType("Test").isPrimitive());
         assertFalse(TypeDefinition.listOf(TypeDefinition.string()).isPrimitive());
-        assertFalse(TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer())
-                .isPrimitive());
+        assertFalse(TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer()).isPrimitive());
 
         assertTrue(TypeDefinition.enumType("Test").isEnum());
         assertFalse(TypeDefinition.string().isEnum());
@@ -129,8 +125,7 @@ public class TypeDefinitionTest {
         assertFalse(TypeDefinition.listOf(TypeDefinition.string()).isTable());
 
         assertTrue(TypeDefinition.listOf(TypeDefinition.string()).isComplex());
-        assertTrue(TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer())
-                .isComplex());
+        assertTrue(TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer()).isComplex());
         assertFalse(TypeDefinition.string().isComplex());
         assertFalse(TypeDefinition.enumType("Test").isComplex());
     }

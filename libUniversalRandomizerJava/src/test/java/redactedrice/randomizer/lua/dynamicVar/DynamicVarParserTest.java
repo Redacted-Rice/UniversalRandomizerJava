@@ -1,9 +1,5 @@
 package redactedrice.randomizer.lua.dynamicVar;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,12 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
-
 import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleLoader;
 import redactedrice.randomizer.lua.ModuleParser;
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
 import redactedrice.randomizer.utils.IssueTracker;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DynamicVarParserTest {
     @TempDir

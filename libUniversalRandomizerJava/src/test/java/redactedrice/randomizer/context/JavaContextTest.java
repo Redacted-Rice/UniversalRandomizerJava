@@ -1,15 +1,14 @@
 package redactedrice.randomizer.context;
 
-import redactedrice.randomizer.context.testsupport.ContextTestEnum;
-import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
+import java.util.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaError;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
-
-import java.util.*;
+import redactedrice.randomizer.context.testsupport.ContextTestEnum;
+import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
 
 import static org.junit.jupiter.api.Assertions.*;
 

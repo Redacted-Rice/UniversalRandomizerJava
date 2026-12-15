@@ -1,9 +1,5 @@
 package redactedrice.randomizer.scripttests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -12,17 +8,21 @@ import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.OneArgFunction;
-
 import redactedrice.randomizer.context.JavaContext;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScriptTestFieldsTest {
 
     enum Kind {
-        FIRE, WATER, COLORLESS
+        FIRE,
+        WATER,
+        COLORLESS
     }
 
     static class Label {
@@ -70,7 +70,7 @@ class ScriptTestFieldsTest {
         public Kind type = Kind.COLORLESS;
         private int hp;
         private int numMoves;
-        private final Attack[] moves = { new Attack(), new Attack() };
+        private final Attack[] moves = {new Attack(), new Attack()};
 
         public int getHp() {
             return hp;

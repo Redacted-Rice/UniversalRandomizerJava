@@ -13,7 +13,8 @@ public final class ScriptTestCli {
     public static final String LOG_LEVEL_FLAG = "--log-level";
     public static final LogLevel DEFAULT_LOG_LEVEL = LogLevel.WARN;
 
-    private ScriptTestCli() {}
+    private ScriptTestCli() {
+    }
 
     public static final class RunOptions {
         private final LogLevel logLevel;
@@ -98,8 +99,7 @@ public final class ScriptTestCli {
 
         Logger.setEnabled(true);
         Logger.setMinLogLevel(options.logLevel());
-        ScriptTestRunResult result =
-                ScriptTestBatchRunner.runCaseFiles(cases, wrapperFactory, fixtures);
+        ScriptTestRunResult result = ScriptTestBatchRunner.runCaseFiles(cases, wrapperFactory, fixtures);
         printResult(result);
         return result.exitCode();
     }

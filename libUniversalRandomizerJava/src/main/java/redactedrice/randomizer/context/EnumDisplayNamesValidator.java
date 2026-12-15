@@ -11,7 +11,8 @@ import java.util.Set;
 
 final class EnumDisplayNamesValidator {
 
-    private EnumDisplayNamesValidator() {}
+    private EnumDisplayNamesValidator() {
+    }
 
     static Map<String, String> validate(List<String> canonicalValues,
             Map<String, String> valueDisplayNames, String enumName) {

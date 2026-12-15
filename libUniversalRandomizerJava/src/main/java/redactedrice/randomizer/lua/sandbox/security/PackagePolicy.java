@@ -1,13 +1,13 @@
 package redactedrice.randomizer.lua.sandbox.security;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Set;
+
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.OneArgFunction;
-
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.Set;
 
 // Restricts the Lua package system
 public class PackagePolicy {
@@ -95,8 +95,7 @@ public class PackagePolicy {
             if (!packageLib.isnil()) {
                 LuaValue searchpath = packageLib.get("searchpath");
                 if (!searchpath.isnil() && searchpath.isfunction()) {
-                    LuaValue resolvedPath =
-                            searchpath.call(moduleName, LuaValue.valueOf(allowedPackagePath));
+                    LuaValue resolvedPath = searchpath.call(moduleName, LuaValue.valueOf(allowedPackagePath));
                     if (resolvedPath.isstring()) {
                         String filePath = resolvedPath.tojstring();
                         Path pathObj = Paths.get(filePath);

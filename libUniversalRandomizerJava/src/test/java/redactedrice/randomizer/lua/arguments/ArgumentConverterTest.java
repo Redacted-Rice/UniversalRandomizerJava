@@ -1,14 +1,13 @@
 package redactedrice.randomizer.lua.arguments;
 
+import java.util.*;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaInteger;
 import org.luaj.vm2.LuaNumber;
-import org.luaj.vm2.LuaString;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import redactedrice.randomizer.context.EnumRegistry;
-
-import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -88,8 +87,8 @@ public class ArgumentConverterTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate("EASY", typeDef, null));
-        assertThrows(IllegalArgumentException.class, () -> ArgumentConverter
-                .convertAndValidate("EASY", TypeDefinition.enumType("NonExistent"), enumContext));
+        assertThrows(IllegalArgumentException.class, () -> ArgumentConverter.convertAndValidate("EASY",
+                TypeDefinition.enumType("NonExistent"), enumContext));
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate("INVALID", typeDef, enumContext));
     }
@@ -140,25 +139,24 @@ public class ArgumentConverterTest {
         TypeDefinition excludedDifficulty = TypeDefinition.enumType("Difficulty",
                 ArgumentConstraint.enumExclusions(Arrays.asList("HARD")));
         TypeDefinition enumListType = TypeDefinition.listOf(excludedDifficulty);
-        TypeDefinition enumKeyedTable =
-                TypeDefinition.tableOf(excludedDifficulty, TypeDefinition.integer());
+        TypeDefinition enumKeyedTable = TypeDefinition.tableOf(excludedDifficulty, TypeDefinition.integer());
 
-        assertEquals(Arrays.asList("EASY", "NORMAL"), ArgumentConverter
-                .convertAndValidate(Arrays.asList("EASY", "NORMAL"), enumListType, enumContext));
-        assertThrows(IllegalArgumentException.class, () -> ArgumentConverter
-                .convertAndValidate(Arrays.asList("EASY", "HARD"), enumListType, enumContext));
+        assertEquals(Arrays.asList("EASY", "NORMAL"),
+                ArgumentConverter.convertAndValidate(Arrays.asList("EASY", "NORMAL"), enumListType, enumContext));
+        assertThrows(IllegalArgumentException.class,
+                () -> ArgumentConverter.convertAndValidate(Arrays.asList("EASY", "HARD"), enumListType, enumContext));
 
         Map<String, Integer> allowedKeys = new LinkedHashMap<>();
         allowedKeys.put("NORMAL", 2);
         allowedKeys.put("EASY", 1);
         @SuppressWarnings("unchecked")
-        Map<Object, Object> tableResult = (Map<Object, Object>) ArgumentConverter
-                .convertAndValidate(allowedKeys, enumKeyedTable, enumContext);
+        Map<Object, Object> tableResult = (Map<Object, Object>) ArgumentConverter.convertAndValidate(allowedKeys,
+                enumKeyedTable, enumContext);
         assertEquals(Arrays.asList("EASY", "NORMAL"), new ArrayList<>(tableResult.keySet()));
 
         Map<String, Integer> excludedKey = Map.of("HARD", 3);
-        assertThrows(IllegalArgumentException.class, () -> ArgumentConverter
-                .convertAndValidate(excludedKey, enumKeyedTable, enumContext));
+        assertThrows(IllegalArgumentException.class,
+                () -> ArgumentConverter.convertAndValidate(excludedKey, enumKeyedTable, enumContext));
     }
 
     @Test
@@ -175,7 +173,7 @@ public class ArgumentConverterTest {
         List<?> fromTable = (List<?>) ArgumentConverter.convertAndValidate(table, intList, null);
         assertEquals(3, fromTable.size());
 
-        Object[] array = new Object[] {1, 2, 3};
+        Object[] array = new Object[]{1, 2, 3};
         assertTrue(ArgumentConverter.convertAndValidate(array, intList, null) instanceof List);
 
         assertThrows(IllegalArgumentException.class,
@@ -184,21 +182,18 @@ public class ArgumentConverterTest {
 
     @Test
     public void testConvertAndValidateTableFromMultipleSources() {
-        TypeDefinition tableType =
-                TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer());
+        TypeDefinition tableType = TypeDefinition.tableOf(TypeDefinition.string(), TypeDefinition.integer());
 
         Map<String, Integer> input = new HashMap<>();
         input.put("key1", 1);
         input.put("key2", 2);
-        Map<?, ?> fromMap =
-                (Map<?, ?>) ArgumentConverter.convertAndValidate(input, tableType, null);
+        Map<?, ?> fromMap = (Map<?, ?>) ArgumentConverter.convertAndValidate(input, tableType, null);
         assertEquals(2, fromMap.size());
 
         LuaTable table = new LuaTable();
         table.set("key1", LuaInteger.valueOf(1));
         table.set("key2", LuaInteger.valueOf(2));
-        Map<?, ?> fromLua =
-                (Map<?, ?>) ArgumentConverter.convertAndValidate(table, tableType, null);
+        Map<?, ?> fromLua = (Map<?, ?>) ArgumentConverter.convertAndValidate(table, tableType, null);
         assertEquals(2, fromLua.size());
 
         assertThrows(IllegalArgumentException.class,
@@ -219,16 +214,14 @@ public class ArgumentConverterTest {
 
     @Test
     public void testConvertAndValidateWithConstraints() {
-        TypeDefinition rangeType =
-                TypeDefinition.integer(ArgumentConstraint.range(1, 100));
+        TypeDefinition rangeType = TypeDefinition.integer(ArgumentConstraint.range(1, 100));
         assertEquals(50, ArgumentConverter.convertAndValidate(50, rangeType, null));
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate(150, rangeType, null));
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate(0, rangeType, null));
 
-        TypeDefinition stepType =
-                TypeDefinition.integer(ArgumentConstraint.discreteRange(0, 100, 10));
+        TypeDefinition stepType = TypeDefinition.integer(ArgumentConstraint.discreteRange(0, 100, 10));
         assertEquals(50, ArgumentConverter.convertAndValidate(50, stepType, null));
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate(55, stepType, null));
@@ -239,8 +232,7 @@ public class ArgumentConverterTest {
         assertThrows(IllegalArgumentException.class,
                 () -> ArgumentConverter.convertAndValidate("D", stringEnumType, null));
 
-        TypeDefinition numericEnumType =
-                TypeDefinition.integer(ArgumentConstraint.enumValues(Arrays.asList(1, 2, 3)));
+        TypeDefinition numericEnumType = TypeDefinition.integer(ArgumentConstraint.enumValues(Arrays.asList(1, 2, 3)));
         assertEquals(2, ArgumentConverter.convertAndValidate(2, numericEnumType, null));
         assertEquals(2, ArgumentConverter.convertAndValidate(2.0, numericEnumType, null));
         assertThrows(IllegalArgumentException.class,
@@ -257,8 +249,7 @@ public class ArgumentConverterTest {
 
     @Test
     public void testNestedConversions() {
-        TypeDefinition nestedListType =
-                TypeDefinition.listOf(TypeDefinition.listOf(TypeDefinition.integer()));
+        TypeDefinition nestedListType = TypeDefinition.listOf(TypeDefinition.listOf(TypeDefinition.integer()));
         List<List<Integer>> nestedList = Arrays.asList(Arrays.asList(1, 2), Arrays.asList(3, 4));
         assertTrue(
                 ArgumentConverter.convertAndValidate(nestedList, nestedListType, null) instanceof List);
@@ -282,9 +273,8 @@ public class ArgumentConverterTest {
                 waterPools);
 
         @SuppressWarnings("unchecked")
-        Map<String, Map<String, List<Integer>>> result =
-                (Map<String, Map<String, List<Integer>>>) ArgumentConverter
-                        .convertAndValidate(grouped, nestedGroupType, null);
+        Map<String, Map<String, List<Integer>>> result = (Map<String, Map<String, List<Integer>>>) ArgumentConverter.convertAndValidate(
+                grouped, nestedGroupType, null);
         assertEquals(2, result.size());
         assertEquals(Arrays.asList(10, 20, 30), result.get("fire").get("common"));
         assertEquals(Arrays.asList(100), result.get("fire").get("rare"));
@@ -304,8 +294,8 @@ public class ArgumentConverterTest {
         scrambled.put("NORMAL", 2);
 
         @SuppressWarnings("unchecked")
-        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter
-                .convertAndValidate(scrambled, tableType, enumContext);
+        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter.convertAndValidate(scrambled, tableType,
+                enumContext);
         assertEquals(Arrays.asList("EASY", "NORMAL", "HARD"), new ArrayList<>(result.keySet()));
     }
 
@@ -321,8 +311,8 @@ public class ArgumentConverterTest {
     public void testEmptyMapConvertsToEmptyList() {
         TypeDefinition stringListType = TypeDefinition.listOf(TypeDefinition.string());
         @SuppressWarnings("unchecked")
-        List<Object> result = (List<Object>) ArgumentConverter
-                .convertAndValidate(new LinkedHashMap<>(), stringListType, null);
+        List<Object> result = (List<Object>) ArgumentConverter.convertAndValidate(new LinkedHashMap<>(), stringListType,
+                null);
         assertTrue(result.isEmpty());
     }
 
@@ -335,8 +325,7 @@ public class ArgumentConverterTest {
         Map<String, Object> entry = TupleEntry.of("weight", 5, "shape", "linear_3");
 
         @SuppressWarnings("unchecked")
-        Map<String, Object> result = (Map<String, Object>) ArgumentConverter
-                .convertAndValidate(entry, tupleType, null);
+        Map<String, Object> result = (Map<String, Object>) ArgumentConverter.convertAndValidate(entry, tupleType, null);
         assertEquals(5, result.get("weight"));
         assertEquals("linear_3", result.get("shape"));
     }
@@ -355,8 +344,8 @@ public class ArgumentConverterTest {
 
         Map<String, Integer> partial = Map.of("BASIC", 1);
         @SuppressWarnings("unchecked")
-        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter
-                .convertAndValidate(partial, tableType, null);
+        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter.convertAndValidate(partial, tableType,
+                null);
 
         assertEquals(List.of("BASIC", "STAGE_1", "STAGE_2"), new ArrayList<>(result.keySet()));
         assertEquals(1, result.get("BASIC"));
@@ -372,8 +361,7 @@ public class ArgumentConverterTest {
 
         Map<String, Integer> input = Map.of("BASIC", 99, "STAGE_1", 3);
         @SuppressWarnings("unchecked")
-        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter
-                .convertAndValidate(input, tableType, null);
+        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter.convertAndValidate(input, tableType, null);
 
         assertEquals(1, result.get("BASIC"));
         assertEquals(3, result.get("STAGE_1"));
@@ -389,8 +377,7 @@ public class ArgumentConverterTest {
         input.put("BASIC", 1);
         input.put("EXTRA", 99);
         @SuppressWarnings("unchecked")
-        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter
-                .convertAndValidate(input, tableType, null);
+        Map<Object, Object> result = (Map<Object, Object>) ArgumentConverter.convertAndValidate(input, tableType, null);
 
         assertEquals(List.of("BASIC", "STAGE_1"), new ArrayList<>(result.keySet()));
         assertEquals(1, result.get("BASIC"));
@@ -416,8 +403,8 @@ public class ArgumentConverterTest {
         rows.set(2, row1);
 
         @SuppressWarnings("unchecked")
-        List<Map<String, Object>> result = (List<Map<String, Object>>) ArgumentConverter
-                .convertAndValidate(rows, listType, null);
+        List<Map<String, Object>> result = (List<Map<String, Object>>) ArgumentConverter.convertAndValidate(rows,
+                listType, null);
         assertEquals(2, result.size());
         assertEquals(3, result.get(0).get("weight"));
         assertEquals("linear", result.get(0).get("shape"));
@@ -432,8 +419,8 @@ public class ArgumentConverterTest {
                 TypeDefinition.enumType("Difficulty"), List.of("primary", "secondary"));
 
         Map<String, String> partial = Map.of("primary", "EASY");
-        assertThrows(IllegalArgumentException.class, () -> ArgumentConverter
-                .convertAndValidate(partial, tableType, enumContext));
+        assertThrows(IllegalArgumentException.class,
+                () -> ArgumentConverter.convertAndValidate(partial, tableType, enumContext));
     }
 
     @Test

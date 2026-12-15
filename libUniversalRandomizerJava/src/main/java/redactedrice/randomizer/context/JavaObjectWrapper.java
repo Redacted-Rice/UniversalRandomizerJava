@@ -1,20 +1,19 @@
 package redactedrice.randomizer.context;
 
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.lib.OneArgFunction;
-import org.luaj.vm2.lib.ThreeArgFunction;
-import org.luaj.vm2.lib.TwoArgFunction;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
-
-import redactedrice.randomizer.utils.LuaJavaConverter;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.lib.OneArgFunction;
+import org.luaj.vm2.lib.ThreeArgFunction;
+import org.luaj.vm2.lib.TwoArgFunction;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
+import redactedrice.randomizer.utils.LuaJavaConverter;
 
 // Wraps Java objects in Lua tables with metatable-based method access
 // Provides extensible wrapper that allows both Java method calls and dynamic Lua fields
@@ -39,8 +38,7 @@ public class JavaObjectWrapper {
     }
 
     /**
-     * Clears cached wrappers so a new randomization does not reuse stale dynamic
-     * Lua fields
+     * Clears cached wrappers so a new randomization does not reuse stale dynamic Lua fields
      */
     public void clearCache() {
         wrapperCache.clear();
@@ -216,8 +214,7 @@ public class JavaObjectWrapper {
     }
 
     /**
-     * __newindex: real Java fields on userdata, dynamic Lua fields only on the
-     * wrapper
+     * __newindex: real Java fields on userdata, dynamic Lua fields only on the wrapper
      */
     private static final class WrapperNewIndex extends ThreeArgFunction {
         private final LuaValue userdata;

@@ -1,13 +1,11 @@
 package redactedrice.randomizer;
 
+import java.io.File;
+import java.util.*;
+
 import redactedrice.randomizer.context.EnumDefinition;
 import redactedrice.randomizer.context.EnumRegistry;
 import redactedrice.randomizer.context.JavaContext;
-import redactedrice.randomizer.utils.Logger;
-import redactedrice.randomizer.utils.LogLevel;
-import redactedrice.randomizer.utils.IssueTracker;
-import redactedrice.randomizer.lua.requirements.CoreRequirements;
-import redactedrice.randomizer.lua.sandbox.LuaSandbox;
 import redactedrice.randomizer.lua.ExecutionPlan;
 import redactedrice.randomizer.lua.ExecutionRequest;
 import redactedrice.randomizer.lua.ExecutionResult;
@@ -16,10 +14,9 @@ import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleExecutor;
 import redactedrice.randomizer.lua.ModuleRegistry;
 import redactedrice.randomizer.lua.dynamicVar.DynamicVarProvide;
-
-import java.io.File;
-import java.io.OutputStream;
-import java.util.*;
+import redactedrice.randomizer.lua.requirements.CoreRequirements;
+import redactedrice.randomizer.lua.sandbox.LuaSandbox;
+import redactedrice.randomizer.utils.IssueTracker;
 
 // main api for loading and running lua randomizer modules
 public class LuaRandomizerWrapper {
@@ -207,8 +204,8 @@ public class LuaRandomizerWrapper {
         moduleExecutor.clearResults();
         IssueTracker.clear();
         // get the pre randomize scripts and run them
-        List<Module> preRandomizeScripts = moduleRegistry
-                .getScripts(ModuleRegistry.SCRIPT_TIMING_PRE, ModuleRegistry.SCRIPT_WHEN_RANDOMIZE);
+        List<Module> preRandomizeScripts = moduleRegistry.getScripts(ModuleRegistry.SCRIPT_TIMING_PRE,
+                ModuleRegistry.SCRIPT_WHEN_RANDOMIZE);
         moduleExecutor.executeScripts(preRandomizeScripts, executionContext,
                 ModuleRegistry.SCRIPT_TIMING_PRE, ModuleRegistry.SCRIPT_WHEN_RANDOMIZE);
     }
@@ -324,7 +321,8 @@ public class LuaRandomizerWrapper {
                 String descriptionInfo = arg.getDescription() != null && !arg.getDescription().isBlank()
                         ? " - " + arg.getDescription()
                         : "";
-                String defaultInfo = arg.getDefaultValue() != null ? " (default: " + arg.getDefaultValue() + ")"
+                String defaultInfo = arg.getDefaultValue() != null
+                        ? " (default: " + arg.getDefaultValue() + ")"
                         : "";
                 System.out.println(
                         "    - " + argLabel + descriptionInfo + " (" + arg.getTypeDefinition()
@@ -367,19 +365,17 @@ public class LuaRandomizerWrapper {
     }
 
     /**
-     * Builds the run plan for a full randomize batch. Hosts that execute modules
-     * one by one should create this from the complete (or growing) request list and
-     * call ExecutionPlan.validate before the loop, revalidating whenever the list
-     * changes.
+     * Builds the run plan for a full randomize batch. Hosts that execute modules one by one should create this from the
+     * complete (or growing) request list and call ExecutionPlan.validate before the loop, revalidating whenever the
+     * list changes.
      */
     public ExecutionPlan createExecutionPlan(List<ExecutionRequest> requests) {
         return ExecutionPlan.forRandomizeBatch(moduleRegistry, requests);
     }
 
     /**
-     * Returns dynamic var execution order issues without reporting them to
-     * IssueTracker. Use createExecutionPlan and ExecutionPlan.validate when the
-     * host wants validation errors logged for popups.
+     * Returns dynamic var execution order issues without reporting them to IssueTracker. Use createExecutionPlan and
+     * ExecutionPlan.validate when the host wants validation errors logged for popups.
      */
     public List<Issue> validateExecutionPlan(List<ExecutionRequest> requests) {
         return ExecutionPlan.collectDynamicVarExecutionIssues(moduleRegistry, requests);

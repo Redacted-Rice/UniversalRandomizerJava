@@ -1,9 +1,9 @@
 package redactedrice.randomizer.lua.sandbox.security;
 
+import java.util.Set;
+
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
-
-import java.util.Set;
 
 // Creates a table that blocks certain modules from being accessed or modified
 // Used by the package policy to block dangerous modules

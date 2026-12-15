@@ -1,15 +1,15 @@
 package redactedrice.randomizer.scripttests;
 
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.List;
-import java.util.Map;
-
-import org.junit.jupiter.api.Test;
 
 class ScriptTestValuesTest {
 
@@ -35,8 +35,7 @@ class ScriptTestValuesTest {
 
     @Test
     void listOfMapsRejectsEmptyAndNonTables() {
-        List<Map<String, Object>> cards =
-                ScriptTestValues.listOfMaps(List.of(Map.of("name", "A")), "cards");
+        List<Map<String, Object>> cards = ScriptTestValues.listOfMaps(List.of(Map.of("name", "A")), "cards");
         assertEquals(1, cards.size());
         assertEquals("A", cards.get(0).get("name"));
 

@@ -1,15 +1,15 @@
 package redactedrice.randomizer.lua.sandbox.security;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.lib.DebugLib;
 import org.luaj.vm2.lib.jse.JsePlatform;
 import redactedrice.randomizer.lua.LuaBootstrap;
 import redactedrice.randomizer.lua.sandbox.LuaLogFunctions;
-
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.List;
 
 // Secure Lua environment that uses the security policies
 public class SecureLuaEnvironment {
@@ -25,8 +25,8 @@ public class SecureLuaEnvironment {
 
         // runtime policies that need to be held on to
         FileSystemPolicy fileSystemPolicy = new FileSystemPolicy(allowedRootDirectories);
-        PackagePolicy packagePolicy =
-                new PackagePolicy(fileSystemPolicy, SandboxModulePolicy.blockedModulesForRequire());
+        PackagePolicy packagePolicy = new PackagePolicy(fileSystemPolicy,
+                SandboxModulePolicy.blockedModulesForRequire());
 
         // Setup globals
         Globals globals = JsePlatform.standardGlobals();

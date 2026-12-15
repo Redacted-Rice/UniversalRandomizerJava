@@ -1,10 +1,10 @@
 package redactedrice.randomizer.lua.arguments;
 
-import redactedrice.randomizer.context.EnumRegistry;
-import org.junit.jupiter.api.Test;
-
 import java.util.Arrays;
 import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+import redactedrice.randomizer.context.EnumRegistry;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,16 +26,13 @@ public class ArgumentDefinitionTest {
 
     @Test
     public void testConvertAndValidatePrimitiveTypes() {
-        ArgumentDefinition intArg =
-                new ArgumentDefinition("value", TypeDefinition.integer(), null);
+        ArgumentDefinition intArg = new ArgumentDefinition("value", TypeDefinition.integer(), null);
         assertEquals(42, intArg.convertAndValidate(42, null));
 
-        ArgumentDefinition stringArg =
-                new ArgumentDefinition("name", TypeDefinition.string(), null);
+        ArgumentDefinition stringArg = new ArgumentDefinition("name", TypeDefinition.string(), null);
         assertEquals("test", stringArg.convertAndValidate("test", null));
 
-        ArgumentDefinition doubleArg =
-                new ArgumentDefinition("value", TypeDefinition.doubleType(), null);
+        ArgumentDefinition doubleArg = new ArgumentDefinition("value", TypeDefinition.doubleType(), null);
         assertEquals(42.5, doubleArg.convertAndValidate(42.5, null));
 
         ArgumentDefinition boolArg = new ArgumentDefinition("flag", TypeDefinition.bool(), null);
@@ -108,8 +105,7 @@ public class ArgumentDefinitionTest {
         assertEquals("FIRE", displayDefault.convertAndValidate(null, enumContext));
         assertTrue(displayDefault.validate(null, enumContext));
 
-        ArgumentDefinition excludedDefault =
-                new ArgumentDefinition("energyType", enumType, "COLORLESS");
+        ArgumentDefinition excludedDefault = new ArgumentDefinition("energyType", enumType, "COLORLESS");
         assertThrows(IllegalArgumentException.class,
                 () -> excludedDefault.convertAndValidate(null, enumContext));
         assertFalse(excludedDefault.validate(null, enumContext));

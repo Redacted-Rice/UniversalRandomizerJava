@@ -1,9 +1,5 @@
 package redactedrice.randomizer.lua.dynamicVar;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -13,12 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.ZeroArgFunction;
-
-import redactedrice.randomizer.lua.Issue;
 import redactedrice.randomizer.lua.ExecutionPlan;
+import redactedrice.randomizer.lua.Issue;
 import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRepository;
 import redactedrice.randomizer.utils.IssueTracker;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DynamicVarValidatorTest {
     private ModuleRepository repository;
@@ -46,8 +45,8 @@ class DynamicVarValidatorTest {
         List<Issue> issues = DynamicVarValidator.validate(repository, registry, null);
 
         assertTrue(issues.isEmpty(), () -> issues.toString());
-        assertEquals(List.of("set_group_metadata"), registry.getNeedsForConsumer("align_group_score")
-                .get(0).getCompatibleProviderModuleIds());
+        assertEquals(List.of("set_group_metadata"),
+                registry.getNeedsForConsumer("align_group_score").get(0).getCompatibleProviderModuleIds());
         assertEquals("Rank", registry.providedTypesByName().get("groupRank"));
         assertEquals("integer", registry.providedTypesByName().get("groupId"));
     }
@@ -109,8 +108,7 @@ class DynamicVarValidatorTest {
         assertEquals(1, issues.size());
         assertTrue(issues.get(0).isError());
         assertEquals("token", issues.get(0).getSubject());
-        assertTrue(registry.getNeedsForConsumer("self_provider").get(0).getCompatibleProviders()
-                .isEmpty());
+        assertTrue(registry.getNeedsForConsumer("self_provider").get(0).getCompatibleProviders().isEmpty());
     }
 
     @Test

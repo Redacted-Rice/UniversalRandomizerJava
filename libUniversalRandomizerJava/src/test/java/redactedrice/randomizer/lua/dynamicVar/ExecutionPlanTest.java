@@ -1,7 +1,5 @@
 package redactedrice.randomizer.lua.dynamicVar;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,13 +8,14 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import redactedrice.randomizer.lua.ExecutionPlan;
 import redactedrice.randomizer.lua.ExecutionRequest;
 import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRegistry;
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
 import redactedrice.randomizer.utils.IssueTracker;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ExecutionPlanTest {
     @TempDir
@@ -65,8 +64,7 @@ class ExecutionPlanTest {
                 }
                 """);
 
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         LuaSandbox sandbox = new LuaSandbox(List.of(randomizerPath, root.toString()));
         ModuleRegistry registry = new ModuleRegistry(sandbox);
         registry.loadModulesFromDirectory(root.toString());

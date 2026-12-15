@@ -1,11 +1,11 @@
 package redactedrice.randomizer.utils;
 
+import java.util.Arrays;
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
 import redactedrice.randomizer.context.EnumDefinition;
-
-import java.util.Arrays;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 

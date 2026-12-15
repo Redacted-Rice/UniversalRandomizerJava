@@ -1,8 +1,8 @@
 package redactedrice.randomizer.lua.sandbox.monitoring;
 
-import org.luaj.vm2.LuaValue;
-
 import java.util.concurrent.Callable;
+
+import org.luaj.vm2.LuaValue;
 
 // Handles resource limiting (memory and execution time) for Lua script execution
 public class ResourceMonitor {

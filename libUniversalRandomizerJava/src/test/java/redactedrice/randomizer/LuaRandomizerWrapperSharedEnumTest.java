@@ -1,20 +1,19 @@
 package redactedrice.randomizer;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import redactedrice.randomizer.context.EnumDefinition;
-import redactedrice.randomizer.context.EnumRegistry;
-import redactedrice.randomizer.context.testsupport.ContextTestEnum;
-import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
-import redactedrice.randomizer.context.JavaContext;
-
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-import redactedrice.support.test.EntityType;
-import redactedrice.support.test.FlagEnum;
-
 import java.util.List;
 import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.context.EnumDefinition;
+import redactedrice.randomizer.context.EnumRegistry;
+import redactedrice.randomizer.context.JavaContext;
+import redactedrice.randomizer.context.testsupport.ContextTestEnum;
+import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
+import redactedrice.support.test.EntityType;
+import redactedrice.support.test.FlagEnum;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;

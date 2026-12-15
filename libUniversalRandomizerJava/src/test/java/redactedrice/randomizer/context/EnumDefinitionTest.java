@@ -1,16 +1,14 @@
 package redactedrice.randomizer.context;
 
-import redactedrice.randomizer.context.testsupport.DefinitionTestEnum;
+import java.util.*;
 
 import org.junit.jupiter.api.Test;
-
-import java.util.*;
+import redactedrice.randomizer.context.testsupport.DefinitionTestEnum;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for EnumDefinition class.
- * Tests the core enum definition functionality and expansion behavior.
+ * Unit tests for EnumDefinition class. Tests the core enum definition functionality and expansion behavior.
  */
 public class EnumDefinitionTest {
 
@@ -102,7 +100,7 @@ public class EnumDefinitionTest {
         // Should have 4 values (A, B, C, D) - duplicate B is skipped
         assertEquals(4, expanded.getValues().size());
         assertEquals(Arrays.asList("A", "B", "C", "D"), expanded.getValues());
-        
+
         // Original B value should be unchanged
         assertEquals(1, expanded.getValue("B").intValue());
         assertEquals(3, expanded.getValue("D").intValue());

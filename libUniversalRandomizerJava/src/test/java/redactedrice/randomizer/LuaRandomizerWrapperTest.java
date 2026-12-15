@@ -1,23 +1,24 @@
 package redactedrice.randomizer;
 
-import redactedrice.randomizer.context.JavaContext;
-import redactedrice.randomizer.utils.IssueTracker;
-import redactedrice.support.test.EntityType;
-import redactedrice.support.test.TestEntity;
-import redactedrice.support.test.FlagEnum;
-import redactedrice.randomizer.lua.ExecutionResult;
-import redactedrice.randomizer.lua.ExecutionRequest;
-import redactedrice.randomizer.lua.Module;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.io.File;
 import java.util.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import redactedrice.randomizer.context.JavaContext;
+import redactedrice.randomizer.lua.ExecutionRequest;
+import redactedrice.randomizer.lua.ExecutionResult;
+import redactedrice.randomizer.lua.Module;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.support.test.EntityType;
+import redactedrice.support.test.FlagEnum;
+import redactedrice.support.test.TestEntity;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Functional tests for LuaRandomizerWrapper - similar to appExample. Tests end-to-end functionality
- * of loading and executing modules.
+ * Functional tests for LuaRandomizerWrapper - similar to appExample. Tests end-to-end functionality of loading and
+ * executing modules.
  */
 public class LuaRandomizerWrapperTest {
 
@@ -103,8 +104,7 @@ public class LuaRandomizerWrapperTest {
         arguments.put("healthMax", 200);
         arguments.put("damageMultiplier", 1.5);
 
-        ExecutionRequest request = ExecutionRequest
-                .forModule(wrapper.getModule("simple_entity_randomizer"), arguments);
+        ExecutionRequest request = ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), arguments);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess());
@@ -127,8 +127,8 @@ public class LuaRandomizerWrapperTest {
         arguments.put("level", 11);
         arguments.put("applyBonus", true);
 
-        ExecutionRequest request = ExecutionRequest
-                .forModule(wrapper.getModule("advanced_entity_randomizer"), arguments);
+        ExecutionRequest request = ExecutionRequest.forModule(wrapper.getModule("advanced_entity_randomizer"),
+                arguments);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess());
@@ -149,15 +149,13 @@ public class LuaRandomizerWrapperTest {
         TestEntity entity1 = new TestEntity("Hero", 100, 10.0, true);
         JavaContext context1 = new JavaContext();
         context1.register("entity", entity1);
-        ExecutionRequest request1 =
-                ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args, 999);
+        ExecutionRequest request1 = ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args, 999);
         wrapper.executeModule(request1, context1, TEST_BASE_SEED);
 
         TestEntity entity2 = new TestEntity("Hero", 100, 10.0, true);
         JavaContext context2 = new JavaContext();
         context2.register("entity", entity2);
-        ExecutionRequest request2 =
-                ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args, 999);
+        ExecutionRequest request2 = ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args, 999);
         wrapper.executeModule(request2, context2, TEST_BASE_SEED);
 
         assertEquals(entity1.getName(), entity2.getName());
@@ -178,8 +176,7 @@ public class LuaRandomizerWrapperTest {
         args1.put("healthMin", 80);
         args1.put("healthMax", 120);
         args1.put("damageMultiplier", 1.2);
-        ExecutionRequest request1 =
-                ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args1);
+        ExecutionRequest request1 = ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args1);
         wrapper.executeModule(request1, context1, TEST_BASE_SEED);
 
         JavaContext context2 = new JavaContext();
@@ -188,8 +185,7 @@ public class LuaRandomizerWrapperTest {
         args2.put("entityType", "mage");
         args2.put("level", 16);
         args2.put("applyBonus", false);
-        ExecutionRequest request2 =
-                ExecutionRequest.forModule(wrapper.getModule("advanced_entity_randomizer"), args2);
+        ExecutionRequest request2 = ExecutionRequest.forModule(wrapper.getModule("advanced_entity_randomizer"), args2);
         wrapper.executeModule(request2, context2, TEST_BASE_SEED);
 
         assertNotEquals("Entity1", entity1.getName());
@@ -210,8 +206,7 @@ public class LuaRandomizerWrapperTest {
         badArgs.put("level", 1);
         badArgs.put("applyBonus", true);
 
-        ExecutionRequest request = ExecutionRequest
-                .forModule(wrapper.getModule("advanced_entity_randomizer"), badArgs);
+        ExecutionRequest request = ExecutionRequest.forModule(wrapper.getModule("advanced_entity_randomizer"), badArgs);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
         assertFalse(result.isSuccess());
         assertNotNull(result.getErrorMessage());
@@ -233,8 +228,7 @@ public class LuaRandomizerWrapperTest {
         args.put("healthMax", 110);
         args.put("damageMultiplier", 1.0);
 
-        ExecutionRequest request =
-                ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args);
+        ExecutionRequest request = ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args);
         wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(context.contains("entity"));
@@ -251,8 +245,7 @@ public class LuaRandomizerWrapperTest {
         args.put("healthMax", 100);
         args.put("damageMultiplier", 1.0);
 
-        ExecutionRequest request =
-                ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args);
+        ExecutionRequest request = ExecutionRequest.forModule(wrapper.getModule("simple_entity_randomizer"), args);
         ExecutionResult result = wrapper.executeModule(request, emptyContext, TEST_BASE_SEED);
 
         assertFalse(result.isSuccess());
@@ -275,8 +268,7 @@ public class LuaRandomizerWrapperTest {
             this.context = new JavaContext();
             this.context.register("entity", entity1);
 
-            this.moduleNames =
-                    Arrays.asList("simple_entity_randomizer", "advanced_entity_randomizer");
+            this.moduleNames = Arrays.asList("simple_entity_randomizer", "advanced_entity_randomizer");
 
             // Setup arguments for multiple modules
             this.argumentsPerModule = new HashMap<>();
@@ -391,8 +383,7 @@ public class LuaRandomizerWrapperTest {
         BatchTestData data = new BatchTestData();
 
         // Execute in batch. This automatically runs all the scripts
-        List<ExecutionResult> results =
-                wrapper.executeModules(data.requests, data.context, TEST_BASE_SEED);
+        List<ExecutionResult> results = wrapper.executeModules(data.requests, data.context, TEST_BASE_SEED);
         assertEquals(2, results.size());
 
         verifyBatchTestDataExecution();
@@ -406,8 +397,7 @@ public class LuaRandomizerWrapperTest {
         IssueTracker.addError("stale from previous run");
         assertTrue(IssueTracker.hasErrors());
 
-        List<ExecutionResult> results =
-                wrapper.executeModules(data.requests, data.context, TEST_BASE_SEED);
+        List<ExecutionResult> results = wrapper.executeModules(data.requests, data.context, TEST_BASE_SEED);
         assertEquals(2, results.size());
         assertTrue(results.stream().allMatch(ExecutionResult::isSuccess));
         // Prior-run error wiped at batch start; successful batch leaves store clean
@@ -466,8 +456,8 @@ public class LuaRandomizerWrapperTest {
         Module module = wrapper.getModule("simple_entity_randomizer");
         int defaultSeed = TEST_BASE_SEED + module.getSeedOffset();
 
-        ExecutionRequest explicitRequest =
-                ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args, 424242);
+        ExecutionRequest explicitRequest = ExecutionRequest.forModuleWithSeedOffset("simple_entity_randomizer", args,
+                424242);
         ExecutionResult result = wrapper.executeModule(explicitRequest, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess());
@@ -538,8 +528,7 @@ public class LuaRandomizerWrapperTest {
         args.put("healthMax", 125);
         args.put("damageMultiplier", 1.5);
 
-        ExecutionRequest request1 =
-                ExecutionRequest.forModuleWithSeedOffset(basicModules.get(0).getId(), args, 0);
+        ExecutionRequest request1 = ExecutionRequest.forModuleWithSeedOffset(basicModules.get(0).getId(), args, 0);
         ExecutionResult result1 = wrapper.executeModule(request1, context, TEST_BASE_SEED);
         assertTrue(result1.isSuccess());
 
@@ -548,9 +537,8 @@ public class LuaRandomizerWrapperTest {
         assertEquals(3, advancedModules.size()); // Advanced, Enhanced, and Table Of Lists
 
         // Find and execute the advanced_entity_randomizer specifically
-        Module advancedRandomizer =
-                advancedModules.stream().filter(m -> m.getId().equals("advanced_entity_randomizer"))
-                        .findFirst().orElse(null);
+        Module advancedRandomizer = advancedModules.stream().filter(
+                m -> m.getId().equals("advanced_entity_randomizer")).findFirst().orElse(null);
         assertNotNull(advancedRandomizer);
 
         Map<String, Object> args2 = new HashMap<>();
@@ -558,23 +546,20 @@ public class LuaRandomizerWrapperTest {
         args2.put("level", 16);
         args2.put("applyBonus", false);
 
-        ExecutionRequest request2 =
-                ExecutionRequest.forModuleWithSeedOffset(advancedRandomizer.getId(), args2, 0);
+        ExecutionRequest request2 = ExecutionRequest.forModuleWithSeedOffset(advancedRandomizer.getId(), args2, 0);
         ExecutionResult result2 = wrapper.executeModule(request2, context, TEST_BASE_SEED);
         assertTrue(result2.isSuccess());
     }
 
     @Test
     public void testSharedEnumVisibleAtModuleLoadTime() {
-        String parseTimeModules =
-                new File("src/test/java/redactedrice/support/parse_time_enum_modules")
-                        .getAbsolutePath();
+        String parseTimeModules = new File(
+                "src/test/java/redactedrice/support/parse_time_enum_modules").getAbsolutePath();
         List<String> allowedDirectories = new ArrayList<>();
         allowedDirectories.add(randomizerPath);
         allowedDirectories.add(parseTimeModules);
 
-        LuaRandomizerWrapper loadWrapper =
-                new LuaRandomizerWrapper(allowedDirectories, List.of(parseTimeModules));
+        LuaRandomizerWrapper loadWrapper = new LuaRandomizerWrapper(allowedDirectories, List.of(parseTimeModules));
         loadWrapper.registerSharedEnum("FlagEnum", FlagEnum.class);
 
         IssueTracker.clear();
@@ -587,15 +572,12 @@ public class LuaRandomizerWrapperTest {
 
     @Test
     public void testOnLoadFailureSurfacesAsLoadError() {
-        String failureModules =
-                new File("src/test/java/redactedrice/support/onload_failure_modules")
-                        .getAbsolutePath();
+        String failureModules = new File("src/test/java/redactedrice/support/onload_failure_modules").getAbsolutePath();
         List<String> allowedDirectories = new ArrayList<>();
         allowedDirectories.add(randomizerPath);
         allowedDirectories.add(failureModules);
 
-        LuaRandomizerWrapper loadWrapper =
-                new LuaRandomizerWrapper(allowedDirectories, List.of(failureModules));
+        LuaRandomizerWrapper loadWrapper = new LuaRandomizerWrapper(allowedDirectories, List.of(failureModules));
         IssueTracker.clear();
         loadWrapper.loadModules();
         assertTrue(IssueTracker.hasErrors());
@@ -603,4 +585,3 @@ public class LuaRandomizerWrapperTest {
         IssueTracker.clear();
     }
 }
-
