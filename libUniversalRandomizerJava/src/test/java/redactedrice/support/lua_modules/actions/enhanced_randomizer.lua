@@ -126,9 +126,8 @@ return {
 
         -- Apply randomness if enabled
         if args.applyRandomness then
-            -- Use utils.randomElement instead
             local bonuses = { 5, 10, 15, 20 }
-            local randomBonus = bonuses[math.random(#bonuses)]
+            local randomBonus = bonuses[randomizer.randomInRange(1, #bonuses)]
             entity:setHealth(entity:getHealth() + randomBonus)
         end
 
@@ -142,7 +141,7 @@ return {
         }
 
         local names = namesByType[entityType] or { "Unknown" }
-        entity:setName(names[math.random(#names)])
+        entity:setName(names[randomizer.randomInRange(1, #names)])
 
         return true
     end,
