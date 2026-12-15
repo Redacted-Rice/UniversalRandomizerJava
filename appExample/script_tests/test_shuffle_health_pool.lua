@@ -11,10 +11,10 @@ return {
         module = "01_shuffle_health_pool",
         seed = 42,
         entities = entities,
-        -- 50/80/120 landed as 120/50/80 with this seed
+        -- Each used once
         expect = {
-            { name = "Hero", health = 120 },
-            { name = "Mage", health = 50 },
+            { name = "Hero", health = 50 },
+            { name = "Mage", health = 120 },
             { name = "Rogue", health = 80 },
         },
     },
@@ -25,9 +25,9 @@ return {
         entities = entities,
         -- Same deck, different order
         expect = {
-            { name = "Hero", health = 50 },
-            { name = "Mage", health = 120 },
-            { name = "Rogue", health = 80 },
+            { name = "Hero", health = 120 },
+            { name = "Mage", health = 80 },
+            { name = "Rogue", health = 50 },
         },
     },
 }

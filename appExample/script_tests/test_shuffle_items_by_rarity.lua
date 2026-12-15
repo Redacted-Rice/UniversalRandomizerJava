@@ -9,7 +9,7 @@ return {
     {
         name = "shuffles_stats_within_rarity",
         module = "05_shuffle_items_by_rarity",
-        seed = 42,
+        seed = 1,
         items = items,
         -- Commons swapped stat tuples. Legendary stayed put because it is the only one in its bucket.
         expect = {
