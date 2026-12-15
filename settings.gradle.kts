@@ -24,6 +24,7 @@ val shouldIncludeAppExample =
                 it == "runExampleScriptTests" ||
                 it == "verifyExampleApp" ||
                 it == "exampleAppTestScripts" ||
+                it == "ci" ||
                 it == "coverageCombined" ||
                 it == "coverageExample"
         }

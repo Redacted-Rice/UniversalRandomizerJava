@@ -12,10 +12,15 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: UniversalRandomizerJava
+
     steps:
-      - name: Checkout
+      - name: Checkout UniversalRandomizerJava
         uses: actions/checkout@v5
         with:
+          path: UniversalRandomizerJava
           submodules: recursive
 
       - name: Set up JDK 20
@@ -25,52 +30,84 @@ jobs:
           java-version: '20'
           cache: gradle
 
-      - name: Gradle formatCheck
-        id: format_check
-        continue-on-error: true
+      - name: Gradle ci
+        id: gradle_verify
         run: |
-          set +e
+          set -euo pipefail
+          log="${RUNNER_TEMP}/gradle-ci.log"
           start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh formatCheck
-          exit_code=$?
+          set +e
+          bash .github/scripts/gradle-with-maven-retry.sh ci --continue 2>&1 | tee "$log"
+          gradle_exit=$?
+          set -e
           echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
 
-      - name: Gradle test
+          format_failed=false
+          test_failed=false
+          verify_example_failed=false
+          example_scripts_failed=false
+          if grep -qE '> Task :(formatCheck|spotlessCheck|spotlessJavaCheck|spotlessKotlinGradleCheck|styluaCheck) FAILED' "$log"; then
+            format_failed=true
+          fi
+          if grep -qE '> Task :(test|libUniversalRandomizerJava:(test|isolatedJvmTest)) FAILED' "$log"; then
+            test_failed=true
+          fi
+          if grep -qE '> Task :(verifyExampleApp|appExample:verifyExampleApp|appExample:run) FAILED' "$log"; then
+            verify_example_failed=true
+          fi
+          if grep -qE '> Task :(exampleAppTestScripts|appExample:runExampleScriptTests) FAILED' "$log"; then
+            example_scripts_failed=true
+          fi
+          if [ "$gradle_exit" -ne 0 ]; then
+            if [ "$format_failed" = false ] && [ "$test_failed" = false ] && \
+               [ "$verify_example_failed" = false ] && [ "$example_scripts_failed" = false ]; then
+              format_failed=true
+              test_failed=true
+              verify_example_failed=true
+              example_scripts_failed=true
+            fi
+          fi
+
+          echo "format_outcome=$([ "$format_failed" = true ] && echo failure || echo success)" >> "$GITHUB_OUTPUT"
+          echo "test_outcome=$([ "$test_failed" = true ] && echo failure || echo success)" >> "$GITHUB_OUTPUT"
+          echo "verify_example_outcome=$([ "$verify_example_failed" = true ] && echo failure || echo success)" >> "$GITHUB_OUTPUT"
+          echo "example_scripts_outcome=$([ "$example_scripts_failed" = true ] && echo failure || echo success)" >> "$GITHUB_OUTPUT"
+
+      - name: formatCheck
+        id: format_check
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ steps.gradle_verify.outputs.format_outcome }}" != "success" ]; then
+            echo "::error::formatCheck failed"
+            exit 1
+          fi
+
+      - name: test
         id: test
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
-          set +e
-          start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh test
-          exit_code=$?
-          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
+          if [ "${{ steps.gradle_verify.outputs.test_outcome }}" != "success" ]; then
+            echo "::error::test failed"
+            exit 1
+          fi
 
-      - name: Gradle verifyExampleApp
+      - name: verifyExampleApp
         id: verify_example_app
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
-          set +e
-          start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh verifyExampleApp
-          exit_code=$?
-          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
+          if [ "${{ steps.gradle_verify.outputs.verify_example_outcome }}" != "success" ]; then
+            echo "::error::verifyExampleApp failed"
+            exit 1
+          fi
 
-      - name: Gradle ExampleAppTestScripts
+      - name: exampleAppTestScripts
         id: example_app_test_scripts
         if: ${{ !cancelled() }}
-        continue-on-error: true
         run: |
-          set +e
-          start=$(date +%s)
-          bash .github/scripts/gradle-with-maven-retry.sh exampleAppTestScripts
-          exit_code=$?
-          echo "duration_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
-          exit "$exit_code"
+          if [ "${{ steps.gradle_verify.outputs.example_scripts_outcome }}" != "success" ]; then
+            echo "::error::exampleAppTestScripts failed"
+            exit 1
+          fi
 
       - name: Summarize verify
         if: ${{ !cancelled() }}
@@ -79,28 +116,18 @@ jobs:
           {
             echo "## CI verify"
             echo ""
-            echo "| Step | Outcome | Duration |"
-            echo "|------|---------|----------|"
-            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} | ${{ steps.format_check.outputs.duration_seconds }}s |"
-            echo "| \`test\` | ${{ steps.test.outcome }} | ${{ steps.test.outputs.duration_seconds }}s |"
-            echo "| \`verifyExampleApp\` | ${{ steps.verify_example_app.outcome }} | ${{ steps.verify_example_app.outputs.duration_seconds }}s |"
-            echo "| \`exampleAppTestScripts\` | ${{ steps.example_app_test_scripts.outcome }} | ${{ steps.example_app_test_scripts.outputs.duration_seconds }}s |"
+            echo "Gradle \`ci\`: ${{ steps.gradle_verify.outputs.duration_seconds }}s"
+            echo ""
+            echo "| Step | Outcome |"
+            echo "|------|---------|"
+            echo "| \`formatCheck\` | ${{ steps.format_check.outcome }} |"
+            echo "| \`test\` | ${{ steps.test.outcome }} |"
+            echo "| \`verifyExampleApp\` | ${{ steps.verify_example_app.outcome }} |"
+            echo "| \`exampleAppTestScripts\` | ${{ steps.example_app_test_scripts.outcome }} |"
           } >> "$GITHUB_STEP_SUMMARY"
           failed=0
-          if [ "${{ steps.format_check.outcome }}" != "success" ]; then
-            echo "::error::formatCheck failed"
-            failed=1
-          fi
-          if [ "${{ steps.test.outcome }}" != "success" ]; then
-            echo "::error::test failed"
-            failed=1
-          fi
-          if [ "${{ steps.verify_example_app.outcome }}" != "success" ]; then
-            echo "::error::verifyExampleApp failed"
-            failed=1
-          fi
-          if [ "${{ steps.example_app_test_scripts.outcome }}" != "success" ]; then
-            echo "::error::exampleAppTestScripts failed"
-            failed=1
-          fi
+          if [ "${{ steps.format_check.outcome }}" != "success" ]; then failed=1; fi
+          if [ "${{ steps.test.outcome }}" != "success" ]; then failed=1; fi
+          if [ "${{ steps.verify_example_app.outcome }}" != "success" ]; then failed=1; fi
+          if [ "${{ steps.example_app_test_scripts.outcome }}" != "success" ]; then failed=1; fi
           exit "${failed}"

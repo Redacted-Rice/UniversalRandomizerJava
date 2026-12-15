@@ -174,6 +174,12 @@ tasks.register("exampleAppTestScripts") {
     }
 }
 
+tasks.register("ci") {
+    group = "verification"
+    description = "CI entry point. Runs multiple checks in one Gradle invocation"
+    dependsOn("formatCheck", "test", "verifyExampleApp", "exampleAppTestScripts")
+}
+
 tasks.register("coverage") {
     group = "verification"
     description = "Runs tests and generates coverage report for the library"
