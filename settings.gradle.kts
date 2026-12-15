@@ -11,17 +11,21 @@ plugins {
 }
 
 rootProject.name = "UniversalRandomizerJava"
+
 include("libUniversalRandomizerJava")
 
 // Only include the example if asked or if the build command being run depends on it
-val shouldIncludeAppExample = providers.gradleProperty("includeAppExample").orElse("false").get().toBoolean() ||
+val shouldIncludeAppExample =
+    providers.gradleProperty("includeAppExample").orElse("false").get().toBoolean() ||
         gradle.startParameter.taskNames.any {
             it.startsWith(":appExample:") ||
-            it.startsWith("appExample:") ||
-            it == "runExample" ||
-            it == "runExampleScriptTests" ||
-            it == "coverageCombined" ||
-            it == "coverageExample"
+                it.startsWith("appExample:") ||
+                it == "runExample" ||
+                it == "runExampleScriptTests" ||
+                it == "verifyExampleApp" ||
+                it == "exampleAppTestScripts" ||
+                it == "coverageCombined" ||
+                it == "coverageExample"
         }
 
 if (shouldIncludeAppExample) {

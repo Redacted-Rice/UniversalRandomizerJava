@@ -4,6 +4,7 @@ plugins {
 }
 
 group = "redactedrice"
+
 version = "0.5.0"
 
 repositories {
@@ -21,17 +22,11 @@ dependencies {
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(20)
-    }
-}
+java { toolchain { languageVersion = JavaLanguageVersion.of(20) } }
 
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
-    useJUnitPlatform {
-        excludeTags("isolatedJvm")
-    }
+    useJUnitPlatform { excludeTags("isolatedJvm") }
     finalizedBy("isolatedJvmTest")
 }
 
@@ -44,27 +39,17 @@ tasks.register<Test>("isolatedJvmTest") {
     testClassesDirs = testSourceSet.output.classesDirs
     classpath = testSourceSet.runtimeClasspath
 
-    useJUnitPlatform {
-        includeTags("isolatedJvm")
-    }
+    useJUnitPlatform { includeTags("isolatedJvm") }
     forkEvery = 1
 }
 
 tasks.named<JacocoReport>("jacocoTestReport") {
     dependsOn(tasks.named("test"), tasks.named("isolatedJvmTest"))
 
-    executionData.setFrom(
-        fileTree(layout.buildDirectory.dir("jacoco")) {
-            include("*.exec")
-        }
-    )
+    executionData.setFrom(fileTree(layout.buildDirectory.dir("jacoco")) { include("*.exec") })
 
     classDirectories.setFrom(
-        files(classDirectories.files.map {
-            fileTree(it) {
-                exclude("**/support/**", "**/logger/**")
-            }
-        })
+        files(classDirectories.files.map { fileTree(it) { exclude("**/support/**", "**/logger/**") } })
     )
 
     reports {
@@ -100,9 +85,7 @@ tasks.register<Sync>("copyRandomizerFiles") {
     val randomizerDestDir = layout.projectDirectory.dir("src/main/resources/randomizer")
     val manifestFile = layout.projectDirectory.file("src/main/resources/randomizer/.manifest")
 
-    from(randomizerSourceDir) {
-        include("*.lua")
-    }
+    from(randomizerSourceDir) { include("*.lua") }
     into(randomizerDestDir)
 
     doLast {
@@ -110,34 +93,34 @@ tasks.register<Sync>("copyRandomizerFiles") {
         // resource extractor to extract everything out without having to
         // list everything manually
         val destDirFile = randomizerDestDir.asFile
-        val files = destDirFile.listFiles { file ->
-            file.isFile && file.name.endsWith(".lua") && file.name != ".manifest"
-        }?.map { it.name }?.sorted() ?: emptyList()
+        val files =
+            destDirFile
+                .listFiles { file -> file.isFile && file.name.endsWith(".lua") && file.name != ".manifest" }
+                ?.map { it.name }
+                ?.sorted() ?: emptyList()
         manifestFile.asFile.writeText(files.joinToString("\n"))
     }
 }
 
-val generateUrjVersionProperties = tasks.register("generateUrjVersionProperties") {
-    group = "build"
-    description = "Generates urj-version.properties from the Gradle project version"
+val generateUrjVersionProperties =
+    tasks.register("generateUrjVersionProperties") {
+        group = "build"
+        description = "Generates urj-version.properties from the Gradle project version"
 
-    val urjVersion = version.toString()
-    val outputFile = layout.buildDirectory.file(
-        "generated/resources/redactedrice/randomizer/urj-version.properties")
+        val urjVersion = version.toString()
+        val outputFile =
+            layout.buildDirectory.file("generated/resources/redactedrice/randomizer/urj-version.properties")
 
-    outputs.file(outputFile)
+        outputs.file(outputFile)
 
-    doLast {
-        val file = outputFile.get().asFile
-        file.parentFile.mkdirs()
-        file.writeText("version=$urjVersion\n")
+        doLast {
+            val file = outputFile.get().asFile
+            file.parentFile.mkdirs()
+            file.writeText("version=$urjVersion\n")
+        }
     }
-}
 
-sourceSets.main.get().resources.srcDir(
-    layout.buildDirectory.dir("generated/resources"))
+sourceSets.main.get().resources.srcDir(layout.buildDirectory.dir("generated/resources"))
 
 // Make processResources depend on copyRandomizerFiles to ensure files are copied before packaging
-tasks.named("processResources") {
-    dependsOn("copyRandomizerFiles", "generateUrjVersionProperties")
-}
+tasks.named("processResources") { dependsOn("copyRandomizerFiles", "generateUrjVersionProperties") }
