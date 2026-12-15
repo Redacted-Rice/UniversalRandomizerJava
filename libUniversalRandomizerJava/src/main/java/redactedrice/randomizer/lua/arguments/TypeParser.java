@@ -21,18 +21,18 @@ public class TypeParser {
     private static TypeDefinition parseSimpleType(String typeStr) {
         // handle simple type strings
         switch (typeStr.toLowerCase()) {
-            case "string":
+            case "string" :
                 return TypeDefinition.string();
-            case "integer":
-            case "int":
+            case "integer" :
+            case "int" :
                 return TypeDefinition.integer();
-            case "double":
-            case "number":
+            case "double" :
+            case "number" :
                 return TypeDefinition.doubleType();
-            case "boolean":
-            case "bool":
+            case "boolean" :
+            case "bool" :
                 return TypeDefinition.bool();
-            default:
+            default :
                 throw new IllegalArgumentException("Unknown type: " + typeStr);
         }
     }
@@ -53,25 +53,28 @@ public class TypeParser {
 
         // parse based on type
         switch (baseTypeStr.toLowerCase()) {
-            case "string":
-                return constraint != null ? TypeDefinition.string(constraint)
+            case "string" :
+                return constraint != null
+                        ? TypeDefinition.string(constraint)
                         : TypeDefinition.string();
-            case "integer":
-            case "int":
-                return constraint != null ? TypeDefinition.integer(constraint)
+            case "integer" :
+            case "int" :
+                return constraint != null
+                        ? TypeDefinition.integer(constraint)
                         : TypeDefinition.integer();
-            case "double":
-            case "number":
-                return constraint != null ? TypeDefinition.doubleType(constraint)
+            case "double" :
+            case "number" :
+                return constraint != null
+                        ? TypeDefinition.doubleType(constraint)
                         : TypeDefinition.doubleType();
-            case "boolean":
-            case "bool":
+            case "boolean" :
+            case "bool" :
                 return constraint != null ? TypeDefinition.bool(constraint) : TypeDefinition.bool();
 
-            case "enum":
+            case "enum" :
                 return parseEnumType(typeMap, constraintObj);
 
-            case "list":
+            case "list" :
                 // lists need an elementdefinition field specifying the element type
                 Object elementSpec = typeMap.get("elementDefinition");
                 if (elementSpec == null) {
@@ -80,7 +83,7 @@ public class TypeParser {
                 }
                 return TypeDefinition.listOf(parse(elementSpec));
 
-            case "table":
+            case "table" :
                 // tables need keyDefinition and valueDefinition fields
                 Object keySpec = typeMap.get("keyDefinition");
                 Object valueSpec = typeMap.get("valueDefinition");
@@ -92,10 +95,10 @@ public class TypeParser {
                 return TypeDefinition.tableOf(parse(keySpec), parse(valueSpec), fixedKeys,
                         parseFixedValues(typeMap.get("fixedValues"), fixedKeys));
 
-            case "tuple":
+            case "tuple" :
                 return parseTupleType(typeMap);
 
-            default:
+            default :
                 throw new IllegalArgumentException("Unknown type: " + baseTypeStr);
         }
     }
@@ -245,29 +248,28 @@ public class TypeParser {
 
             // parse based on constraint type
             switch (constraintType.toLowerCase()) {
-                case "any":
+                case "any" :
                     return ArgumentConstraint.any();
 
-                case "range":
+                case "range" :
                     // Assumes min is less than max
                     double min = ((Number) constraintMap.get("min")).doubleValue();
                     double max = ((Number) constraintMap.get("max")).doubleValue();
                     return ArgumentConstraint.range(min, max);
 
-                case "discrete_range":
-                case "discreterange":
+                case "discrete_range" :
+                case "discreterange" :
                     // value must be min + (n * step)
                     double dMin = ((Number) constraintMap.get("min")).doubleValue();
                     double dMax = ((Number) constraintMap.get("max")).doubleValue();
                     double step = ((Number) constraintMap.get("step")).doubleValue();
                     return ArgumentConstraint.discreteRange(dMin, dMax, step);
 
-                case "enum":
+                case "enum" :
                     // Enum constraint with explicit values and optional exclusions
                     Object valuesObj = constraintMap.get("values");
                     Object excludeObj = constraintMap.get("exclude");
-                    List<Object> allowed =
-                            valuesObj instanceof List ? new ArrayList<>((List<?>) valuesObj) : null;
+                    List<Object> allowed = valuesObj instanceof List ? new ArrayList<>((List<?>) valuesObj) : null;
                     List<Object> excluded = excludeObj instanceof List
                             ? new ArrayList<>((List<?>) excludeObj)
                             : null;
@@ -278,7 +280,7 @@ public class TypeParser {
                     }
                     return ArgumentConstraint.enumFilter(allowed, excluded);
 
-                default:
+                default :
                     return ArgumentConstraint.any();
             }
         }

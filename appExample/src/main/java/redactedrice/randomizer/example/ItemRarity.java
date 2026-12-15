@@ -1,7 +1,10 @@
 package redactedrice.randomizer.example;
 
 public enum ItemRarity {
-    COMMON, UNCOMMON, RARE, LEGENDARY;
+    COMMON,
+    UNCOMMON,
+    RARE,
+    LEGENDARY;
 
     public static String displayLabel(ItemRarity rarity) {
         if (rarity == null) {

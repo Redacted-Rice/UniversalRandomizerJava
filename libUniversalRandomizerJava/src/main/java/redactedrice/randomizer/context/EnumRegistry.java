@@ -1,11 +1,11 @@
 package redactedrice.randomizer.context;
 
-import org.luaj.vm2.LuaTable;
-import redactedrice.randomizer.utils.LuaJavaConverter;
-
 import java.lang.reflect.Method;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+
+import org.luaj.vm2.LuaTable;
+import redactedrice.randomizer.utils.LuaJavaConverter;
 
 // manages enum registrations and provides them to lua context
 public class EnumRegistry {
@@ -125,9 +125,9 @@ public class EnumRegistry {
             Collections.sort(values);
         }
         // Preserve the valueMap with its order (use LinkedHashMap if input was LinkedHashMap)
-        Map<String, Integer> orderedValueMap =
-                (valueMap instanceof LinkedHashMap) ? new LinkedHashMap<>(valueMap)
-                        : new HashMap<>(valueMap);
+        Map<String, Integer> orderedValueMap = (valueMap instanceof LinkedHashMap)
+                ? new LinkedHashMap<>(valueMap)
+                : new HashMap<>(valueMap);
 
         enums.put(name, new EnumDefinition(name, values, orderedValueMap, null, valueDisplayNames));
     }
@@ -175,8 +175,7 @@ public class EnumRegistry {
         }
 
         // Enum exists - delegate to EnumDefinition to expand itself
-        EnumDefinition expanded =
-                existingDef.expandWith(newValues, newValueMap, newValueDisplayNames);
+        EnumDefinition expanded = existingDef.expandWith(newValues, newValueMap, newValueDisplayNames);
         enums.put(name, expanded);
         return expanded;
     }
@@ -260,8 +259,7 @@ public class EnumRegistry {
         for (String enumName : getEnumNames()) {
             EnumDefinition enumDef = getEnum(enumName);
             if (enumDef != null) {
-                LuaTable enumTable =
-                        LuaJavaConverter.enumDefinitionToLuaTable(enumName, enumDef, objectWrapper);
+                LuaTable enumTable = LuaJavaConverter.enumDefinitionToLuaTable(enumName, enumDef, objectWrapper);
                 if (enumTable != null) {
                     luaEnums.put(enumName, enumTable);
                 }

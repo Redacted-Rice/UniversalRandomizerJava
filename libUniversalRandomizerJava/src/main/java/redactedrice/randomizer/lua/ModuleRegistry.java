@@ -1,18 +1,17 @@
 package redactedrice.randomizer.lua;
 
-import redactedrice.randomizer.utils.Logger;
-import redactedrice.randomizer.utils.IssueTracker;
-import redactedrice.randomizer.lua.Issue;
+import java.io.File;
+import java.nio.file.Path;
+import java.util.*;
+
+import org.luaj.vm2.LuaValue;
 import redactedrice.randomizer.lua.dynamicVar.DynamicVarRegistry;
 import redactedrice.randomizer.lua.dynamicVar.DynamicVarValidator;
 import redactedrice.randomizer.lua.requirements.CoreRequirements;
 import redactedrice.randomizer.lua.requirements.RequirementValidator;
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
-import org.luaj.vm2.LuaValue;
-
-import java.io.File;
-import java.nio.file.Path;
-import java.util.*;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.randomizer.utils.Logger;
 
 // loads lua modules from directories, parses their metadata, and stores them providing lookup
 // mechanisms for them/their metadata
@@ -141,7 +140,6 @@ public class ModuleRegistry {
         }
         return ModuleParser.parse(luaTable.checktable(), filePath);
     }
-
 
     public Module getModule(String moduleId) {
         return repository.getModule(moduleId);

@@ -1,9 +1,5 @@
 package redactedrice.randomizer.scripttests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,11 +9,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import redactedrice.randomizer.LuaRandomizerWrapper;
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.utils.IssueTracker;
 import redactedrice.support.test.TestEntity;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScriptTestBatchRunnerTest {
     private LuaRandomizerWrapper wrapper;
@@ -25,8 +24,7 @@ class ScriptTestBatchRunnerTest {
     @BeforeEach
     void setUp() {
         String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
-        String modulesPath = new File("src/test/java/redactedrice/support/lua_modules")
-                .getAbsolutePath();
+        String modulesPath = new File("src/test/java/redactedrice/support/lua_modules").getAbsolutePath();
         wrapper = new LuaRandomizerWrapper(
                 List.of(randomizerPath, modulesPath),
                 List.of(modulesPath));

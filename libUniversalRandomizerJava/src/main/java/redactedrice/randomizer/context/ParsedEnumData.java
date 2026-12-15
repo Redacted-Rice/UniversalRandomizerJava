@@ -14,9 +14,9 @@ public class ParsedEnumData {
     public ParsedEnumData(List<String> valueNames, Map<String, Integer> valueMap,
             Map<String, String> valueDisplayNames) {
         this.valueNames = Collections.unmodifiableList(new ArrayList<>(valueNames));
-        this.valueMap =
-                valueMap != null ? Collections.unmodifiableMap(new LinkedHashMap<>(valueMap))
-                        : Collections.emptyMap();
+        this.valueMap = valueMap != null
+                ? Collections.unmodifiableMap(new LinkedHashMap<>(valueMap))
+                : Collections.emptyMap();
         this.valueDisplayNames = valueDisplayNames != null
                 ? Collections.unmodifiableMap(new LinkedHashMap<>(valueDisplayNames))
                 : Collections.emptyMap();

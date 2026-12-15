@@ -1,9 +1,5 @@
 package redactedrice.randomizer.utils;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -12,6 +8,10 @@ import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RandomizerBundledResourcesInstallTest {
     @TempDir
@@ -51,8 +51,7 @@ class RandomizerBundledResourcesInstallTest {
     void installIsNoOpWhenVersionMarkerAlreadyMatches() throws IOException {
         File workingDir = tempDir.toFile();
         RandomizerBundledResources.install(workingDir, false);
-        Path initLua = RandomizerBundledResources.getInstalledDir(workingDir).toPath()
-                .resolve("init.lua");
+        Path initLua = RandomizerBundledResources.getInstalledDir(workingDir).toPath().resolve("init.lua");
         Files.writeString(initLua, "edited", StandardCharsets.UTF_8);
 
         RandomizerBundledResources.install(workingDir, false);

@@ -1,3 +1,6 @@
 package redactedrice.randomizer.context.testsupport;
 
-public enum DefinitionTestEnum { VALUE1, VALUE2 }
+public enum DefinitionTestEnum {
+    VALUE1,
+    VALUE2
+}

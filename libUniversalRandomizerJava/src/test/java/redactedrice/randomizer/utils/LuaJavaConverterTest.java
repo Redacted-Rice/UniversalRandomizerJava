@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
-
 import redactedrice.randomizer.context.EnumRegistry;
 import redactedrice.randomizer.context.JavaObjectWrapper;
 
@@ -18,7 +17,8 @@ public class LuaJavaConverterTest {
     }
 
     private enum SampleEnum {
-        A, B
+        A,
+        B
     }
 
     @Test

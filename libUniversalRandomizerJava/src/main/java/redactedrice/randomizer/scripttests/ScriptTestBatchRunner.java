@@ -8,7 +8,8 @@ import redactedrice.randomizer.LuaRandomizerWrapper;
 
 // Run loop for programmatic hosts. Hosts resolve case paths then call runCaseFiles.
 public final class ScriptTestBatchRunner {
-    private ScriptTestBatchRunner() {}
+    private ScriptTestBatchRunner() {
+    }
 
     public static ScriptTestRunResult runCaseFiles(List<Path> caseFiles,
             ScriptTestWrapperFactory wrapperFactory, ScriptTestFixtures fixtures) {

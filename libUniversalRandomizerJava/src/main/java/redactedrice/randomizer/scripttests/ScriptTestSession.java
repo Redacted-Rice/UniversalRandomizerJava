@@ -59,8 +59,7 @@ public final class ScriptTestSession {
         }
 
         ExecutionRequest request = ExecutionRequest.forModule(module, args);
-        ExecutionResult result =
-                wrapper.executeModule(request, executionContext, testCase.seed());
+        ExecutionResult result = wrapper.executeModule(request, executionContext, testCase.seed());
         if (!result.isSuccess()) {
             throw new IllegalStateException("Module '" + moduleId + "' failed in "
                     + testCase.displayName() + ": " + result.getErrorMessage());

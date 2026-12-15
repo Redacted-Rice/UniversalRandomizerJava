@@ -1,14 +1,14 @@
 package redactedrice.randomizer.lua;
 
-import redactedrice.randomizer.lua.sandbox.LuaSandbox;
-import redactedrice.randomizer.utils.IssueTracker;
-import org.luaj.vm2.LuaError;
-import org.luaj.vm2.LuaValue;
-
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.luaj.vm2.LuaError;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.lua.sandbox.LuaSandbox;
+import redactedrice.randomizer.utils.IssueTracker;
 
 // Handles loading Lua module files and executing them
 // Just loads and executes - does not parse or validate

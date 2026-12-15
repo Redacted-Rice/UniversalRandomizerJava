@@ -1,18 +1,17 @@
 package redactedrice.randomizer.lua;
 
-import redactedrice.randomizer.context.JavaContext;
-import redactedrice.randomizer.utils.Logger;
-import redactedrice.randomizer.utils.IssueTracker;
-import redactedrice.randomizer.utils.LuaJavaConverter;
-import redactedrice.randomizer.lua.sandbox.LuaSandbox;
+import java.util.*;
 
 import org.luaj.vm2.LuaError;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Varargs;
 import org.luaj.vm2.lib.OneArgFunction;
-
-import java.util.*;
+import redactedrice.randomizer.context.JavaContext;
+import redactedrice.randomizer.lua.sandbox.LuaSandbox;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.randomizer.utils.Logger;
+import redactedrice.randomizer.utils.LuaJavaConverter;
 
 // runs lua modules with the given context and arguments
 public class ModuleExecutor {
@@ -266,9 +265,9 @@ public class ModuleExecutor {
         // call the lua function through xpcall so we catch errors
         LuaValue[] xpcallArgs;
         if (argsTable != null) {
-            xpcallArgs = new LuaValue[] { function, errorHandler, argsTable };
+            xpcallArgs = new LuaValue[]{function, errorHandler, argsTable};
         } else {
-            xpcallArgs = new LuaValue[] { function, errorHandler };
+            xpcallArgs = new LuaValue[]{function, errorHandler};
         }
         Varargs result = xpcall.invoke(xpcallArgs);
 

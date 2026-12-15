@@ -15,7 +15,8 @@ public final class ScriptTestCaseFiles {
     private static final Pattern CASE_FILE_NAME = Pattern.compile("test_.+\\.lua",
             Pattern.CASE_INSENSITIVE);
 
-    private ScriptTestCaseFiles() {}
+    private ScriptTestCaseFiles() {
+    }
 
     public static List<Path> selectCases(Path testsDir, String requestedName) throws IOException {
         if (testsDir == null || !Files.isDirectory(testsDir)) {
@@ -57,9 +58,8 @@ public final class ScriptTestCaseFiles {
 
         List<Path> matches = new ArrayList<>();
         try (Stream<Path> files = Files.walk(testsDir)) {
-            files.filter(ScriptTestCaseFiles::isLuaCase)
-                    .filter(path -> path.getFileName().toString().equalsIgnoreCase(matchName))
-                    .forEach(matches::add);
+            files.filter(ScriptTestCaseFiles::isLuaCase).filter(
+                    path -> path.getFileName().toString().equalsIgnoreCase(matchName)).forEach(matches::add);
         }
         matches.sort(Path::compareTo);
 

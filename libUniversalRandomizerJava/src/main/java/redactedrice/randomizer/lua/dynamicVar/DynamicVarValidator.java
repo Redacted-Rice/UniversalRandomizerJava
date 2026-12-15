@@ -11,14 +11,10 @@ import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRepository;
 
 /**
- * Validates module provides/needs metadata at load time and checks execution
- * order before a batch
- * runs. Does not inspect or enforce actual Lua context values. modules own
- * reading and writing
- * those values. validation only checks that declared names and types can be
- * satisfied in order.
- * Type names are compared case insensitively. A module cannot satisfy its own
- * needs.
+ * Validates module provides/needs metadata at load time and checks execution order before a batch runs. Does not
+ * inspect or enforce actual Lua context values. modules own reading and writing those values. validation only checks
+ * that declared names and types can be satisfied in order. Type names are compared case insensitively. A module cannot
+ * satisfy its own needs.
  */
 public final class DynamicVarValidator {
     public static final String CATEGORY = "module dynamic vars";

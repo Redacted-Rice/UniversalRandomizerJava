@@ -1,12 +1,11 @@
 package redactedrice.randomizer.context;
 
-import redactedrice.randomizer.context.testsupport.TestEnumWithValue;
-import redactedrice.randomizer.context.testsupport.RegistryTestEnum;
-import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
+import java.util.*;
 
 import org.junit.jupiter.api.Test;
-
-import java.util.*;
+import redactedrice.randomizer.context.testsupport.RegistryTestEnum;
+import redactedrice.randomizer.context.testsupport.StaticMethodsTestEnum;
+import redactedrice.randomizer.context.testsupport.TestEnumWithValue;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -235,11 +234,12 @@ public class EnumRegistryTest {
     }
 
     enum Color {
-        FIRE, WATER
+        FIRE,
+        WATER
     }
 
     enum Element {
-        FIRE, GRASS
+        FIRE,
+        GRASS
     }
 }
-

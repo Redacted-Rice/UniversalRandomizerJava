@@ -1,15 +1,14 @@
 package redactedrice.randomizer.lua;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.io.File;
 
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.JsePlatform;
-
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class LuaBootstrapTest {
 
@@ -69,8 +68,7 @@ public class LuaBootstrapTest {
 
     @Test
     void pairsHonorsGroupMetatableInSandbox() {
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         LuaSandbox sandbox = new LuaSandbox(java.util.List.of(randomizerPath));
 
         LuaValue result = sandbox.execute("""

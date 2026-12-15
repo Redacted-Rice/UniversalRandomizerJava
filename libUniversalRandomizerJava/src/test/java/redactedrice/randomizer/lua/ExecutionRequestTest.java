@@ -1,11 +1,11 @@
 package redactedrice.randomizer.lua;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.ZeroArgFunction;
-
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,8 +34,7 @@ class ExecutionRequestTest {
     @Test
     void forModuleWithSeedOffsetOverridesModuleDefault() {
         Module module = createModule("offset_module", 77, true, true);
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset(module, Map.of(), 99);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset(module, Map.of(), 99);
 
         assertEquals(99, request.getSeedOffset());
         assertTrue(request.hasExplicitSeedOffset());
@@ -45,8 +44,7 @@ class ExecutionRequestTest {
     @Test
     void unseededModuleSkipsSeedOffset() {
         Module module = createModule("unseeded_module", 77, true, false);
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset(module, Map.of(), 99);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset(module, Map.of(), 99);
 
         assertFalse(request.usesSeed());
         assertEquals(0, request.getSeedOffset());

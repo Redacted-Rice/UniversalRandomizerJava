@@ -29,9 +29,11 @@ public class ArgumentDefinition {
         }
 
         this.name = name;
-        this.displayName = displayName != null && !displayName.isBlank() ? displayName.trim()
+        this.displayName = displayName != null && !displayName.isBlank()
+                ? displayName.trim()
                 : null;
-        this.description = description != null && !description.isBlank() ? description.trim()
+        this.description = description != null && !description.isBlank()
+                ? description.trim()
                 : null;
         this.typeDefinition = typeDefinition;
         this.defaultValue = defaultValue;
@@ -44,8 +46,7 @@ public class ArgumentDefinition {
 
         try {
             Object resolved = value != null ? value : defaultValue;
-            Object converted =
-                    ArgumentConverter.convertAndValidate(resolved, typeDefinition, enumRegistry);
+            Object converted = ArgumentConverter.convertAndValidate(resolved, typeDefinition, enumRegistry);
             return converted != null;
         } catch (Exception e) {
             return false;

@@ -19,11 +19,9 @@ public class EnumDefinition {
             Class<? extends Enum<?>> enumClass, Map<String, String> valueDisplayNames) {
         this.name = name;
         this.values = Collections.unmodifiableList(values);
-        this.valueMap =
-                valueMap != null ? Collections.unmodifiableMap(valueMap) : Collections.emptyMap();
+        this.valueMap = valueMap != null ? Collections.unmodifiableMap(valueMap) : Collections.emptyMap();
         this.enumClass = enumClass;
-        this.valueDisplayNames =
-                EnumDisplayNamesValidator.validate(values, valueDisplayNames, name);
+        this.valueDisplayNames = EnumDisplayNamesValidator.validate(values, valueDisplayNames, name);
     }
 
     public String getName() {
@@ -117,7 +115,8 @@ public class EnumDefinition {
                     mergedValueMap.put(newValue, newValueMap.get(newValue));
                 } else {
                     // If no explicit mapping use next sequential value
-                    int nextValue = mergedValueMap.isEmpty() ? 0
+                    int nextValue = mergedValueMap.isEmpty()
+                            ? 0
                             : Collections.max(mergedValueMap.values()) + 1;
                     mergedValueMap.put(newValue, nextValue);
                 }

@@ -1,7 +1,5 @@
 package redactedrice.randomizer.lua.dynamicVar;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,13 +8,14 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
 import redactedrice.randomizer.LuaRandomizerWrapper;
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.lua.ExecutionRequest;
 import redactedrice.randomizer.lua.ExecutionResult;
 import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.utils.IssueTracker;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DynamicVarExecutionIntegrationTest {
     @TempDir
@@ -25,8 +24,7 @@ class DynamicVarExecutionIntegrationTest {
     @Test
     void executeModulesReturnsEmptyWhenProviderRunsAfterConsumer() throws IOException {
         Path root = writeModules();
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         LuaRandomizerWrapper wrapper = new LuaRandomizerWrapper(
                 List.of(randomizerPath, root.toString()), List.of(root.toString()));
         wrapper.loadModules();

@@ -7,12 +7,12 @@ import java.io.UncheckedIOException;
 import redactedrice.randomizer.UniversalRandomizerVersions;
 
 /**
- * Installs the Universal Randomizer Core Lua library from this JAR's bundled {@code randomizer/}
- * manifest into a working directory.
+ * Installs the Universal Randomizer Core Lua library from this JAR's bundled {@code randomizer/} manifest into a
+ * working directory.
  *
- * Reinstall is gated on UniversalRandomizerVersions CORE_VERSION via VersionedResourceInstaller.
- * Once installed for a version, later calls for the same core version are a no op. Pass
- * forceReinstall to redo it anyways. installMode controls how existing files are backed up.
+ * Reinstall is gated on UniversalRandomizerVersions CORE_VERSION via VersionedResourceInstaller. Once installed for a
+ * version, later calls for the same core version are a no op. Pass forceReinstall to redo it anyways. installMode
+ * controls how existing files are backed up.
  */
 public final class RandomizerBundledResources {
     public static final String RESOURCE_ROOT = "randomizer";
@@ -20,7 +20,8 @@ public final class RandomizerBundledResources {
     private static final String VERSION_MARKER_FILE_NAME = ".urc-res-ver";
     private static final String DEFAULT_BACKUPS_DIR_NAME = "backups";
 
-    private RandomizerBundledResources() {}
+    private RandomizerBundledResources() {
+    }
 
     public static File install(File workingDir, boolean forceReinstall) {
         return install(workingDir, new File(workingDir, DEFAULT_BACKUPS_DIR_NAME), forceReinstall,

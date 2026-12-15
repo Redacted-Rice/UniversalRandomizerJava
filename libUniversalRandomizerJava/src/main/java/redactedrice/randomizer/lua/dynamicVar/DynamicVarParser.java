@@ -1,22 +1,22 @@
 package redactedrice.randomizer.lua.dynamicVar;
 
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-
-import redactedrice.randomizer.utils.IssueTracker;
-import redactedrice.randomizer.utils.LuaJavaConverter;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.randomizer.utils.LuaJavaConverter;
+
 /**
- * Parses provides and needs metadata arrays from module tables. values are not read here. Entries
- * are read in Lua array order (keys 1..n) so declaration order is stable.
+ * Parses provides and needs metadata arrays from module tables. values are not read here. Entries are read in Lua array
+ * order (keys 1..n) so declaration order is stable.
  */
 public final class DynamicVarParser {
-    private DynamicVarParser() {}
+    private DynamicVarParser() {
+    }
 
     public static List<DynamicVar> parseFromTable(LuaTable moduleTable, String fieldName,
             String context) {

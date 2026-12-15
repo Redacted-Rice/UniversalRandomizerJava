@@ -3,7 +3,10 @@ package redactedrice.randomizer.utils;
 import java.util.Locale;
 
 public enum LogLevel {
-    DEBUG(0, "DEBUG"), INFO(1, "INFO "), WARN(2, "WARN "), ERROR(3, "ERROR");
+    DEBUG(0, "DEBUG"),
+    INFO(1, "INFO "),
+    WARN(2, "WARN "),
+    ERROR(3, "ERROR");
 
     int level;
     String displayName;

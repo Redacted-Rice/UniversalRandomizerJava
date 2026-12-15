@@ -79,11 +79,9 @@ public class ManifestResourceExtractor {
                 throw new IOException("Manifest file not found: " + manifestFile);
             }
 
-            try (BufferedReader reader =
-                    new BufferedReader(new InputStreamReader(manifestStream))) {
-                return reader.lines().map(String::trim)
-                        .filter(line -> !line.isEmpty() && !line.startsWith("#"))
-                        .collect(Collectors.toList());
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(manifestStream))) {
+                return reader.lines().map(String::trim).filter(
+                        line -> !line.isEmpty() && !line.startsWith("#")).collect(Collectors.toList());
             }
         }
     }

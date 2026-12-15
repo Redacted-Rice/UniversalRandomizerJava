@@ -9,14 +9,14 @@ import java.util.Set;
 
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Varargs;
-
 import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.utils.LuaJavaConverter;
 
 // Apply and assert Lua spec tables onto wrapped Java objects.
 // Assignment goes through the same wrapper/setters live Lua uses.
 public final class ScriptTestFields {
-    private ScriptTestFields() {}
+    private ScriptTestFields() {
+    }
 
     public static void apply(JavaContext context, Object javaObject, Map<String, Object> spec) {
         apply(context, javaObject, spec, null);
@@ -217,8 +217,7 @@ public final class ScriptTestFields {
 
         List<LuaValue> built = new ArrayList<>();
         for (int i = 0; i < entries.size(); i++) {
-            LuaValue item =
-                    asTarget(context, invoke(itemGetter, target, LuaValue.valueOf(i)).arg1());
+            LuaValue item = asTarget(context, invoke(itemGetter, target, LuaValue.valueOf(i)).arg1());
             if (isNil(item)) {
                 throw new IllegalArgumentException(itemGetterName + "(" + i + ") returned nil");
             }
@@ -238,8 +237,7 @@ public final class ScriptTestFields {
             Object expected, List<String> mismatches, String path) {
         String fieldPath = path + " " + key;
         if (ScriptTestValues.isListFieldSpec(expected)) {
-            ScriptTestValues.ListFieldSpec list =
-                    ScriptTestValues.parseListFieldSpec(expected, key);
+            ScriptTestValues.ListFieldSpec list = ScriptTestValues.parseListFieldSpec(expected, key);
             List<Map<String, Object>> wanted = list.values();
             if (list.accessType() == ScriptTestValues.AccessType.ITEM) {
                 collectItemListMismatches(context, target, list, wanted, mismatches, fieldPath);
@@ -312,8 +310,7 @@ public final class ScriptTestFields {
             return;
         }
         for (int i = 0; i < wanted.size(); i++) {
-            LuaValue item =
-                    asTarget(context, invoke(itemGetter, target, LuaValue.valueOf(i)).arg1());
+            LuaValue item = asTarget(context, invoke(itemGetter, target, LuaValue.valueOf(i)).arg1());
             if (isNil(item)) {
                 mismatches.add(fieldPath + " count expected " + wanted.size() + " but was " + i);
                 return;

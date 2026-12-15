@@ -1,13 +1,5 @@
 package redactedrice.randomizer.lua.sandbox;
 
-import redactedrice.randomizer.lua.sandbox.monitoring.ResourceMonitor;
-import redactedrice.randomizer.lua.sandbox.monitoring.MemoryLimitExceededException;
-import redactedrice.randomizer.lua.sandbox.monitoring.TimeoutException;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
-import org.luaj.vm2.LuaValue;
-
 import java.io.File;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
@@ -17,6 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.lua.sandbox.monitoring.MemoryLimitExceededException;
+import redactedrice.randomizer.lua.sandbox.monitoring.ResourceMonitor;
+import redactedrice.randomizer.lua.sandbox.monitoring.TimeoutException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,10 +33,8 @@ public class LuaSandboxTest {
     @BeforeEach
     public void setUp() {
         // Set up allowed paths
-        includetestPath = new File("src/test/java/redactedrice/support/modules/includetest")
-                .getAbsolutePath();
-        testCasesPath =
-                new File("src/test/java/redactedrice/support/module_test_cases").getAbsolutePath();
+        includetestPath = new File("src/test/java/redactedrice/support/modules/includetest").getAbsolutePath();
+        testCasesPath = new File("src/test/java/redactedrice/support/module_test_cases").getAbsolutePath();
         // unallowed path not needed for testing
 
         // Create the sandbox
@@ -209,7 +207,6 @@ public class LuaSandboxTest {
                 || caughtException.get().getMessage().contains("5"));
     }
 
-
     @Test
     public void testTimeoutDisabledWithInfiniteLoop() throws InterruptedException {
         // Test that timeout disabled allows infinite loop to run without timing out
@@ -264,8 +261,7 @@ public class LuaSandboxTest {
     @Test
     public void testPackageLoadedInjectionBlocked() {
         // Test injected loaded packages
-        String testFile =
-                new File(testCasesPath, "test_package_loaded_inject_io.lua").getAbsolutePath();
+        String testFile = new File(testCasesPath, "test_package_loaded_inject_io.lua").getAbsolutePath();
 
         LuaValue result = sandbox.executeFile(testFile);
         assertNotNull(result);
@@ -277,8 +273,7 @@ public class LuaSandboxTest {
     @Test
     public void testPackageLoadedDirectAccessBlocked() {
         // Test directly adding loaded packages
-        String testFile =
-                new File(testCasesPath, "test_package_loaded_direct_access.lua").getAbsolutePath();
+        String testFile = new File(testCasesPath, "test_package_loaded_direct_access.lua").getAbsolutePath();
 
         LuaValue result = sandbox.executeFile(testFile);
         assertNotNull(result);
@@ -290,8 +285,7 @@ public class LuaSandboxTest {
     @Test
     public void testPackageSystemModificationBlocked() {
         // Test adding loader is blocked
-        String testFile =
-                new File(testCasesPath, "test_package_loaders_modification.lua").getAbsolutePath();
+        String testFile = new File(testCasesPath, "test_package_loaders_modification.lua").getAbsolutePath();
 
         LuaValue result = sandbox.executeFile(testFile);
         assertNotNull(result);
@@ -303,8 +297,7 @@ public class LuaSandboxTest {
     @Test
     public void testPackagePreloadModificationBlocked() {
         // Test preloading is blocked correctly as well
-        String testFile =
-                new File(testCasesPath, "test_package_preload_modification.lua").getAbsolutePath();
+        String testFile = new File(testCasesPath, "test_package_preload_modification.lua").getAbsolutePath();
 
         LuaValue result = sandbox.executeFile(testFile);
         assertNotNull(result);
@@ -364,8 +357,7 @@ public class LuaSandboxTest {
     @Test
     public void testPathTraversalDotDot() {
         // Test that path traversal using .. is blocked if it goes outside allowed directories
-        String testFile =
-                new File(testCasesPath, "test_path_traversal_dotdot.lua").getAbsolutePath();
+        String testFile = new File(testCasesPath, "test_path_traversal_dotdot.lua").getAbsolutePath();
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             sandbox.executeFile(testFile);
@@ -381,8 +373,7 @@ public class LuaSandboxTest {
         // Git wasn't working well with symlinks so we create and remove it as part of
         // this test instead
         Path symlinkPath = Paths.get(testCasesPath).resolve("symlink_to_unallowed.lua");
-        Path targetPath =
-                Paths.get(testCasesPath).resolve("../module_fail_cases/unallowed_path.lua");
+        Path targetPath = Paths.get(testCasesPath).resolve("../module_fail_cases/unallowed_path.lua");
 
         try {
             // Create symlink pointing to unallowed path
@@ -399,8 +390,7 @@ public class LuaSandboxTest {
             // On windows this means we don't have permission so warn and skip
             String osName = System.getProperty("os.name").toLowerCase();
             if (osName.contains("windows")) {
-                System.out
-                        .println("Skipping symlink test for windows as it needs admin privileges");
+                System.out.println("Skipping symlink test for windows as it needs admin privileges");
                 return;
             } else {
                 // Non windows should work so throw the exception

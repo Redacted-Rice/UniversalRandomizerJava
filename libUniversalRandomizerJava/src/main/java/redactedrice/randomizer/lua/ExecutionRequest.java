@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Represents a request to execute a module with specific arguments and seed offset. The offset is
- * added to the run's base seed at execution time for seeded modules only.
+ * Represents a request to execute a module with specific arguments and seed offset. The offset is added to the run's
+ * base seed at execution time for seeded modules only.
  */
 public final class ExecutionRequest {
     private final String moduleId;

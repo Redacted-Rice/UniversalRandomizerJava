@@ -1,16 +1,16 @@
 package redactedrice.randomizer.lua.sandbox;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaValue;
 import redactedrice.randomizer.lua.sandbox.monitoring.MemoryLimitExceededException;
 import redactedrice.randomizer.lua.sandbox.monitoring.ResourceMonitor;
 import redactedrice.randomizer.lua.sandbox.monitoring.TimeoutException;
 import redactedrice.randomizer.lua.sandbox.security.SecureLuaEnvironment;
-
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
 
 // Sandboxed lua environment that blocks dangerous functions and libraries
 public class LuaSandbox {
@@ -52,8 +52,7 @@ public class LuaSandbox {
                     + "' - not in allowed directories");
         }
         try {
-            String luaCode =
-                    new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            String luaCode = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
             Globals globals = environment.getGlobals();
             LuaValue chunk = globals.load(luaCode, filePath);
             return resourceMonitor.executeWithMonitoring(() -> chunk.call(),

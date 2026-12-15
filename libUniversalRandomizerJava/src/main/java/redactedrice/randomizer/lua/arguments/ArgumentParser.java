@@ -1,12 +1,12 @@
 package redactedrice.randomizer.lua.arguments;
 
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-import redactedrice.randomizer.utils.LuaJavaConverter;
-import redactedrice.randomizer.utils.IssueTracker;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
+import redactedrice.randomizer.utils.IssueTracker;
+import redactedrice.randomizer.utils.LuaJavaConverter;
 
 public class ArgumentParser {
 
@@ -63,10 +63,8 @@ public class ArgumentParser {
             return null;
         }
 
-        String displayName =
-                LuaJavaConverter.tryGetStringFromTable(argTable, "displayName", null, context);
-        String description =
-                LuaJavaConverter.tryGetStringFromTable(argTable, "description", null, context);
+        String displayName = LuaJavaConverter.tryGetStringFromTable(argTable, "displayName", null, context);
+        String description = LuaJavaConverter.tryGetStringFromTable(argTable, "description", null, context);
 
         // get the type definition which can be string or table
         LuaValue definitionValue = argTable.get("definition");

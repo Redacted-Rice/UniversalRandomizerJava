@@ -2,9 +2,10 @@ package redactedrice.randomizer.context.testsupport;
 
 import redactedrice.randomizer.context.EnumValueProvider;
 
-
 public enum TestEnumWithValue implements EnumValueProvider {
-    LOW(1), MEDIUM(10), HIGH(100);
+    LOW(1),
+    MEDIUM(10),
+    HIGH(100);
 
     private final int value;
 

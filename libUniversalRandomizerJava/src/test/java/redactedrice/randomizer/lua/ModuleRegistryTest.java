@@ -1,12 +1,11 @@
 package redactedrice.randomizer.lua;
 
-import redactedrice.randomizer.lua.Module;
-import redactedrice.randomizer.LuaRandomizerWrapper;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.io.File;
 import java.util.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import redactedrice.randomizer.LuaRandomizerWrapper;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,8 +21,7 @@ public class ModuleRegistryTest {
     @BeforeEach
     public void setUp() {
         randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
-        modulesPath = new File("src/test/java/redactedrice/support/module_registry_test_modules")
-                .getAbsolutePath();
+        modulesPath = new File("src/test/java/redactedrice/support/module_registry_test_modules").getAbsolutePath();
 
         List<String> allowedDirectories = Arrays.asList(randomizerPath, modulesPath);
         List<String> searchPaths = Arrays.asList(modulesPath);
@@ -135,9 +133,8 @@ public class ModuleRegistryTest {
     public void testGroupFilterOnlyAddsToDefinedCategories() {
         Set<String> definedGroups = new HashSet<>(Arrays.asList("health"));
 
-        LuaRandomizerWrapper wrapper =
-                new LuaRandomizerWrapper(Arrays.asList(randomizerPath, modulesPath),
-                        Arrays.asList(modulesPath), definedGroups);
+        LuaRandomizerWrapper wrapper = new LuaRandomizerWrapper(Arrays.asList(randomizerPath, modulesPath),
+                Arrays.asList(modulesPath), definedGroups);
 
         wrapper.loadModules();
 

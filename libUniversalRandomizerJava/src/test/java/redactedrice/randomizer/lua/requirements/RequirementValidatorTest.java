@@ -1,10 +1,5 @@
 package redactedrice.randomizer.lua.requirements;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -14,11 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaFunction;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.ZeroArgFunction;
-
 import redactedrice.randomizer.lua.Issue;
 import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRepository;
 import redactedrice.randomizer.utils.IssueTracker;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RequirementValidatorTest {
     private ModuleRepository repository;
@@ -55,8 +54,7 @@ class RequirementValidatorTest {
 
         List<Issue> issues = RequirementValidator.validate(context, repository, null);
         assertEquals(1, issues.size());
-        assertTrue(issues.stream()
-                .anyMatch(issue -> issue.isError() && issue.getModule().getId().equals("without")));
+        assertTrue(issues.stream().anyMatch(issue -> issue.isError() && issue.getModule().getId().equals("without")));
     }
 
     @Test
@@ -101,8 +99,7 @@ class RequirementValidatorTest {
 
     @Test
     void moduleDependencyPassesWhenLoadedVersionMeetsMinimum() {
-        Module dependency =
-                module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.2.0");
+        Module dependency = module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.2.0");
         Module consumer = module("consumer", "Consumer",
                 Map.of("ExampleApp", "1.0.0", "dependency", "0.1.0"), "1.0.0");
         repository.registerModule(dependency, m -> true);
@@ -116,8 +113,7 @@ class RequirementValidatorTest {
 
     @Test
     void moduleDependencyFailsWhenLoadedVersionIsBelowMinimum() {
-        Module dependency =
-                module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.1.0");
+        Module dependency = module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.1.0");
         Module consumer = module("consumer", "Consumer",
                 Map.of("ExampleApp", "1.0.0", "dependency", "0.2.0"), "1.0.0");
         repository.registerModule(dependency, m -> true);
@@ -202,8 +198,7 @@ class RequirementValidatorTest {
     void moduleDependencyIsResolvedRegardlessOfRegistrationOrder() {
         Module consumer = module("consumer", "Consumer",
                 Map.of("ExampleApp", "1.0.0", "dependency", "0.1.0"), "1.0.0");
-        Module dependency =
-                module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.2.0");
+        Module dependency = module("dependency", "Dependency", Map.of("ExampleApp", "1.0.0"), "0.2.0");
 
         repository.registerModule(consumer, m -> true);
         repository.registerModule(dependency, m -> true);

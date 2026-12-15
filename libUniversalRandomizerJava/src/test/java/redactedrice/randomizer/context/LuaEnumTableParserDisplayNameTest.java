@@ -1,10 +1,10 @@
 package redactedrice.randomizer.context;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
-
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 

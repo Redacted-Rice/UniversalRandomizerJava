@@ -1,14 +1,14 @@
 package redactedrice.randomizer.context;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Map;
+
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Varargs;
 import org.luaj.vm2.lib.VarArgFunction;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 import redactedrice.randomizer.utils.LuaJavaConverter;
-
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Map;
 
 // Intercepts method calls to convert string parameters to enum values
 // Uses reflection to determine parameter types and converts accordingly

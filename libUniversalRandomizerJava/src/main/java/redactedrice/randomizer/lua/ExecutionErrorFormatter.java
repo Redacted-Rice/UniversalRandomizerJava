@@ -1,10 +1,10 @@
 package redactedrice.randomizer.lua;
 
-import org.luaj.vm2.LuaError;
-import redactedrice.randomizer.utils.Logger;
-
 import java.util.Collection;
 import java.util.Map;
+
+import org.luaj.vm2.LuaError;
+import redactedrice.randomizer.utils.Logger;
 
 public class ExecutionErrorFormatter {
 

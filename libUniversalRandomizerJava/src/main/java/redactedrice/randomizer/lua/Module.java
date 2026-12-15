@@ -1,11 +1,10 @@
 package redactedrice.randomizer.lua;
 
+import java.util.*;
+
 import org.luaj.vm2.LuaFunction;
 import redactedrice.randomizer.lua.arguments.ArgumentDefinition;
-
 import redactedrice.randomizer.lua.dynamicVar.DynamicVar;
-
-import java.util.*;
 
 // holds metadata and execution function for a lua randomizer module
 public class Module {

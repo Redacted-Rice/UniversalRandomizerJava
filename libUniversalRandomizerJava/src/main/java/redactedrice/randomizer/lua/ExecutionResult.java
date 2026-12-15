@@ -1,8 +1,9 @@
 package redactedrice.randomizer.lua;
 
-import org.luaj.vm2.LuaValue;
 import java.util.Map;
 import java.util.Objects;
+
+import org.luaj.vm2.LuaValue;
 
 // holds the result of running a lua randomizer module
 public final class ExecutionResult {

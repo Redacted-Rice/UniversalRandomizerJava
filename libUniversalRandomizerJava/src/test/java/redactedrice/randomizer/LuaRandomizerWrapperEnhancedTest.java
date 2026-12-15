@@ -1,28 +1,27 @@
 package redactedrice.randomizer;
 
-import redactedrice.randomizer.context.JavaContext;
-import redactedrice.randomizer.context.EnumRegistry;
+import java.io.File;
+import java.util.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import redactedrice.randomizer.context.EnumDefinition;
+import redactedrice.randomizer.context.EnumRegistry;
+import redactedrice.randomizer.context.JavaContext;
+import redactedrice.randomizer.lua.ExecutionRequest;
+import redactedrice.randomizer.lua.ExecutionResult;
+import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.arguments.*;
-import redactedrice.support.test.TestEntity;
 import redactedrice.support.test.EntityType;
 import redactedrice.support.test.FlagEnum;
 import redactedrice.support.test.GroupedTestEntity;
-import redactedrice.randomizer.LuaRandomizerWrapper;
-import redactedrice.randomizer.lua.ExecutionResult;
-import redactedrice.randomizer.lua.ExecutionRequest;
-import redactedrice.randomizer.lua.Module;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.io.File;
-import java.util.*;
+import redactedrice.support.test.TestEntity;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Functional tests for enhanced features - similar to appExample. Tests end-to-end functionality
- * with enums, complex types, and module execution.
+ * Functional tests for enhanced features - similar to appExample. Tests end-to-end functionality with enums, complex
+ * types, and module execution.
  */
 public class LuaRandomizerWrapperEnhancedTest {
 
@@ -34,8 +33,7 @@ public class LuaRandomizerWrapperEnhancedTest {
     @BeforeEach
     public void setup() {
         String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
-        testModulesPath =
-                new File("src/test/java/redactedrice/support/lua_modules").getAbsolutePath();
+        testModulesPath = new File("src/test/java/redactedrice/support/lua_modules").getAbsolutePath();
 
         // Define allowed directories: randomizer + modules
         List<String> allowedDirectories = new ArrayList<>();
@@ -74,8 +72,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         args.put("applyRandomness", true);
         args.put("powerLevel", 75);
 
-        ExecutionRequest request = ExecutionRequest
-                .forModuleWithSeedOffset("enhanced_entity_randomizer", args, 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("enhanced_entity_randomizer", args, 0);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess(), "Execution should succeed: " + result.getErrorMessage());
@@ -99,8 +96,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         Map<String, Object> args = new HashMap<>();
         args.put("healthPools", healthPools);
 
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("table_of_lists_randomizer", args, 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("table_of_lists_randomizer", args, 0);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess(),
@@ -169,8 +165,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         JavaContext context = new JavaContext();
 
         // Execute the usage module - it should be able to access TestPriority enum
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("enum_usage", new HashMap<>(), 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("enum_usage", new HashMap<>(), 0);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess(),
@@ -220,8 +215,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         // Execute the flag_enum module
         // The wrapper will merge sharedContext (from onLoad) into executionContext,
         // and FlagEnum will already be in execContext
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("flag_enum", new HashMap<>(), 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("flag_enum", new HashMap<>(), 0);
         ExecutionResult result = wrapper.executeModule(request, execContext, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess(),
@@ -260,8 +254,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         JavaContext context = new JavaContext();
         context.register("testEntity", testEntity);
 
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("enum_usage", new HashMap<>(), 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("enum_usage", new HashMap<>(), 0);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         assertTrue(result.isSuccess(),
@@ -367,8 +360,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         Map<String, Object> args = new HashMap<>();
         args.put("entityType", "PALADIN");
 
-        ExecutionRequest request =
-                ExecutionRequest.forModuleWithSeedOffset("enum_expansion_test", args, 0);
+        ExecutionRequest request = ExecutionRequest.forModuleWithSeedOffset("enum_expansion_test", args, 0);
         ExecutionResult result = wrapper.executeModule(request, context, TEST_BASE_SEED);
 
         // Will fail an assert and not return true if it does not work
@@ -397,8 +389,7 @@ public class LuaRandomizerWrapperEnhancedTest {
         JavaContext context = new JavaContext();
         context.register("entity", entity1);
         List<ExecutionRequest> requests = Arrays.asList(request1, request2);
-        List<ExecutionResult> batchResults =
-                wrapper.executeModules(requests, context, TEST_BASE_SEED);
+        List<ExecutionResult> batchResults = wrapper.executeModules(requests, context, TEST_BASE_SEED);
 
         // Verify batch execution results
         assertEquals(2, batchResults.size());
@@ -419,4 +410,3 @@ public class LuaRandomizerWrapperEnhancedTest {
         assertEquals(request2, resultRequest2);
     }
 }
-

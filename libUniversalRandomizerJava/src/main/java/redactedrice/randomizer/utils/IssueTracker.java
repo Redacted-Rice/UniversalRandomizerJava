@@ -22,7 +22,8 @@ import java.util.List;
 // host batch (e.g. loadModules or one executeModules / randomize run), not each module inside it.
 public final class IssueTracker {
     public enum Severity {
-        WARNING, ERROR
+        WARNING,
+        ERROR
     }
 
     public record Issue(Severity severity, String message, String context) {
@@ -48,7 +49,8 @@ public final class IssueTracker {
     private static int errorSnapshotBaseline = 0;
     private static int warningSnapshotBaseline = 0;
 
-    private IssueTracker() {}
+    private IssueTracker() {
+    }
 
     public static void addWarning(String message) {
         addWarning(null, message);

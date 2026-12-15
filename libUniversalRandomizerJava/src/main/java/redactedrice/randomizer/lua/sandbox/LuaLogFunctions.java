@@ -1,13 +1,13 @@
 package redactedrice.randomizer.lua.sandbox;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Varargs;
 import org.luaj.vm2.lib.VarArgFunction;
 import redactedrice.randomizer.utils.Logger;
-
-import java.util.HashSet;
-import java.util.Set;
 
 // Lua function wrappers for logger.* (bridges to Java Logger and optional IssueTracker collection)
 public class LuaLogFunctions {

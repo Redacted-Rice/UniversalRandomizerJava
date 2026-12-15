@@ -8,7 +8,8 @@ import java.util.Properties;
  * Loads a version property from a classpath resource generated at build time
  */
 public final class VersionProperties {
-    private VersionProperties() {}
+    private VersionProperties() {
+    }
 
     public static String loadVersion(Class<?> anchor, String resourcePath) {
         try (InputStream input = anchor.getResourceAsStream(resourcePath)) {

@@ -9,13 +9,13 @@ import redactedrice.randomizer.lua.Module;
 import redactedrice.randomizer.lua.ModuleRepository;
 
 /**
- * Validates module and script requires metadata against registered platform versions and loaded
- * module/script ids.
+ * Validates module and script requires metadata against registered platform versions and loaded module/script ids.
  */
 public final class RequirementValidator {
     public static final String CATEGORY = "module requirements";
 
-    private RequirementValidator() {}
+    private RequirementValidator() {
+    }
 
     public static List<Issue> validate(CoreRequirements coreReqs, ModuleRepository repository,
             List<Issue> issues) {
@@ -36,7 +36,8 @@ public final class RequirementValidator {
         if (coreReqs != null) {
             for (CoreRequirement requirement : coreReqs.getRequirements()) {
                 if (requirement.isMandatory() && !requires.containsKey(requirement.getKey())) {
-                    issues.add(new Issue(module, requirement.getKey(), CATEGORY, true, moduleInfoString(module) + ": missing mandatory require '"
+                    issues.add(new Issue(module, requirement.getKey(), CATEGORY, true,
+                            moduleInfoString(module) + ": missing mandatory require '"
                                     + requirement.getKey() + "'"));
                 }
             }

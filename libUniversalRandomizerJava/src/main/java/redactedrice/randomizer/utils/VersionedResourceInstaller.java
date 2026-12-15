@@ -2,28 +2,27 @@ package redactedrice.randomizer.utils;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Objects;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
- * Keeps a ManifestResourceExtractor bundled resource up to date across versions without clobbering
- * local edits.
+ * Keeps a ManifestResourceExtractor bundled resource up to date across versions without clobbering local edits.
  *
- * A small marker file records which version was last installed. When the caller's current version
- * doesn't match whats recorded (or forceReinstall is set), manifest listed files get backed up and
- * replaced with the fresh bundled copy. forceReinstall only skips the version check.
- * ResourceInstallMode controls whether backup is per manifest file (UPGRADE) or the whole targetDir
- * (CLEAN_SLATE). Files under targetDir that arent part of the resource (including ones that used to
- * be but were dropped from a newer manifest) are left alone in UPGRADE mode. If the marker already
- * matches and reinstall isn't forced, this is a no op.
+ * A small marker file records which version was last installed. When the caller's current version doesn't match whats
+ * recorded (or forceReinstall is set), manifest listed files get backed up and replaced with the fresh bundled copy.
+ * forceReinstall only skips the version check. ResourceInstallMode controls whether backup is per manifest file
+ * (UPGRADE) or the whole targetDir (CLEAN_SLATE). Files under targetDir that arent part of the resource (including ones
+ * that used to be but were dropped from a newer manifest) are left alone in UPGRADE mode. If the marker already matches
+ * and reinstall isn't forced, this is a no op.
  */
 public final class VersionedResourceInstaller {
-    private VersionedResourceInstaller() {}
+    private VersionedResourceInstaller() {
+    }
 
     // Returns true if a (re)install actually happened, false if it was already up to date.
     // Backs up into backupsDir/<targetDir's name>/... - i.e. where it's actually installed
@@ -75,7 +74,8 @@ public final class VersionedResourceInstaller {
             String backupSubDir, ResourceInstallMode installMode, ClassLoader classLoader)
             throws IOException {
         Objects.requireNonNull(classLoader, "ClassLoader cannot be null");
-        File resourceBackupDir = backupSubDir == null || backupSubDir.isEmpty() ? backupsDir
+        File resourceBackupDir = backupSubDir == null || backupSubDir.isEmpty()
+                ? backupsDir
                 : new File(backupsDir, backupSubDir);
         if (installMode == ResourceInstallMode.CLEAN_SLATE) {
             backupDirectoryIfPresent(targetDir, resourceBackupDir);
@@ -97,8 +97,7 @@ public final class VersionedResourceInstaller {
             return true;
         }
         try {
-            String installedVersion =
-                    Files.readString(versionMarker.toPath(), StandardCharsets.UTF_8).trim();
+            String installedVersion = Files.readString(versionMarker.toPath(), StandardCharsets.UTF_8).trim();
             return !currentVersion.equals(installedVersion);
         } catch (IOException e) {
             // Marker's unreadable. Treat it the same as missing rather than failing startup.

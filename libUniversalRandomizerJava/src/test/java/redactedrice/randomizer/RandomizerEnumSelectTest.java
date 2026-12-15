@@ -1,5 +1,9 @@
 package redactedrice.randomizer;
 
+import java.io.File;
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaTable;
@@ -8,10 +12,6 @@ import redactedrice.randomizer.context.JavaContext;
 import redactedrice.randomizer.context.testsupport.TestEnergyType;
 import redactedrice.randomizer.lua.sandbox.LuaSandbox;
 import redactedrice.support.test.EnumFieldTestCard;
-
-import java.io.File;
-import java.util.Arrays;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -24,8 +24,7 @@ public class RandomizerEnumSelectTest {
 
     @BeforeEach
     public void setUp() {
-        String randomizerPath =
-                new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
+        String randomizerPath = new File("../UniversalRandomizerCore/randomizer").getAbsolutePath();
         sandbox = new LuaSandbox(List.of(randomizerPath));
 
         context = new JavaContext();

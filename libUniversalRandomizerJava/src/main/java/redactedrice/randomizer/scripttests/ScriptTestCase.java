@@ -12,7 +12,6 @@ import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.DebugLib;
 import org.luaj.vm2.lib.jse.JsePlatform;
-
 import redactedrice.randomizer.lua.LuaBootstrap;
 import redactedrice.randomizer.lua.sandbox.security.BaseFunctionsPolicy;
 import redactedrice.randomizer.utils.LuaJavaConverter;

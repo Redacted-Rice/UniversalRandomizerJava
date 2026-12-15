@@ -1,10 +1,9 @@
 package redactedrice.randomizer.context;
 
-import org.luaj.vm2.LuaTable;
-import org.luaj.vm2.LuaValue;
-
 import java.util.*;
 
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
 
 public class LuaEnumTableParser {
 
