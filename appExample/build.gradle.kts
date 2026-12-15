@@ -5,9 +5,7 @@ plugins {
 
 version = "1.0.0"
 
-repositories {
-    mavenCentral()
-}
+repositories { mavenCentral() }
 
 dependencies {
     implementation(project(":libUniversalRandomizerJava"))
@@ -16,15 +14,9 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(20)
-    }
-}
+java { toolchain { languageVersion = JavaLanguageVersion.of(20) } }
 
-application {
-    mainClass.set("redactedrice.randomizer.ExampleApp")
-}
+application { mainClass.set("redactedrice.randomizer.ExampleApp") }
 
 tasks.named<JavaExec>("run") {
     // lua_modules and script_tests live next to the example project
@@ -46,69 +38,70 @@ tasks.register<JavaExec>("runExampleScriptTests") {
     workingDir = projectDir
 }
 
-val generateAppVersion = tasks.register("generateAppVersion") {
-    group = "build"
-    description = "Generates app-version.properties from the Gradle project version"
+tasks.register("verifyExampleApp") {
+    group = "verification"
+    description = "Runs the example application end-to-end"
+    dependsOn("run")
+}
 
-    val appVersion = version.toString()
-    val outputFile = layout.buildDirectory.file(
-        "generated/resources/redactedrice/randomizer/app-version.properties")
+val generateAppVersion =
+    tasks.register("generateAppVersion") {
+        group = "build"
+        description = "Generates app-version.properties from the Gradle project version"
 
-    outputs.file(outputFile)
+        val appVersion = version.toString()
+        val outputFile =
+            layout.buildDirectory.file("generated/resources/redactedrice/randomizer/app-version.properties")
 
-    doLast {
-        val file = outputFile.get().asFile
-        file.parentFile.mkdirs()
-        file.writeText("version=$appVersion\n")
+        outputs.file(outputFile)
+
+        doLast {
+            val file = outputFile.get().asFile
+            file.parentFile.mkdirs()
+            file.writeText("version=$appVersion\n")
+        }
     }
-}
 
-sourceSets.main.get().resources.srcDir(
-    layout.buildDirectory.dir("generated/resources"))
+sourceSets.main.get().resources.srcDir(layout.buildDirectory.dir("generated/resources"))
 
-tasks.named("processResources") {
-    dependsOn("generateAppVersion")
-}
+tasks.named("processResources") { dependsOn("generateAppVersion") }
 
 // Extract JaCoCo agent jar from zip (the Maven artifact is a zip containing the jar)
-val extractJacocoAgent = tasks.register<Copy>("extractJacocoAgent") {
-    val agentZip = configurations.detachedConfiguration(
-        dependencies.create("org.jacoco:org.jacoco.agent:0.8.9")
-    ).singleFile
-    val destDir = layout.buildDirectory.dir("jacoco-agent").get().asFile
+val extractJacocoAgent =
+    tasks.register<Copy>("extractJacocoAgent") {
+        val agentZip =
+            configurations.detachedConfiguration(dependencies.create("org.jacoco:org.jacoco.agent:0.8.9")).singleFile
+        val destDir = layout.buildDirectory.dir("jacoco-agent").get().asFile
 
-    from(zipTree(agentZip)) {
-        include("jacocoagent.jar")
+        from(zipTree(agentZip)) { include("jacocoagent.jar") }
+        into(destDir)
+
+        outputs.file("${destDir}/jacocoagent.jar")
     }
-    into(destDir)
-
-    outputs.file("${destDir}/jacocoagent.jar")
-}
 
 // Task to run the application with JaCoCo agent
-val runWithCoverage = tasks.register<JavaExec>("runWithCoverage") {
-    group = "application"
-    description = "Runs the application with JaCoCo agent to collect execution coverage"
-    dependsOn("classes", extractJacocoAgent)
+val runWithCoverage =
+    tasks.register<JavaExec>("runWithCoverage") {
+        group = "application"
+        description = "Runs the application with JaCoCo agent to collect execution coverage"
+        dependsOn("classes", extractJacocoAgent)
 
-    javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    })
+        javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
 
-    val agentJar = file("${layout.buildDirectory.get()}/jacoco-agent/jacocoagent.jar")
-    val runExecFile = file("${layout.buildDirectory.get()}/jacoco/run.exec")
+        val agentJar = file("${layout.buildDirectory.get()}/jacoco-agent/jacocoagent.jar")
+        val runExecFile = file("${layout.buildDirectory.get()}/jacoco/run.exec")
 
-    jvmArgs = listOf("-javaagent:${agentJar.absolutePath}=destfile=${runExecFile.absolutePath}")
+        jvmArgs = listOf("-javaagent:${agentJar.absolutePath}=destfile=${runExecFile.absolutePath}")
 
-    mainClass.set(application.mainClass.get())
-    classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set(application.mainClass.get())
+        classpath = sourceSets["main"].runtimeClasspath
 
-    // Set working directory to appExample root so it can find lua_modules
-    workingDir = projectDir
+        // Set working directory to appExample root so it can find lua_modules
+        workingDir = projectDir
 
-    standardOutput = System.out
-    errorOutput = System.err
-}
+        standardOutput = System.out
+        errorOutput = System.err
+    }
 
 // Coverage report from application execution - measures library coverage
 tasks.register<JacocoReport>("jacocoCoverageReport") {
@@ -124,12 +117,7 @@ tasks.register<JacocoReport>("jacocoCoverageReport") {
 
     classDirectories.setFrom(
         files(libProject.sourceSets["main"].output.classesDirs).map {
-            fileTree(it) {
-                exclude(
-                    "**/support/**",
-                    "**/logger/**"
-                )
-            }
+            fileTree(it) { exclude("**/support/**", "**/logger/**") }
         }
     )
 

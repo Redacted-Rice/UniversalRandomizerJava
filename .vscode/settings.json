@@ -1,0 +1,27 @@
+{
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "files.eol": "\n",
+    "editor.rulers": [120],
+    "editor.tabSize": 4,
+    "java.format.enabled": true,
+    "java.format.settings.url": "gradle/eclipse-formatter.xml",
+    "java.format.settings.profile": "PtcgRandomizer",
+    "java.import.gradle.enabled": true,
+    "[java]": {
+        "editor.defaultFormatter": "redhat.java",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4
+    },
+    "[lua]": {
+        "editor.defaultFormatter": "JohnnyMorganz.stylua",
+        "editor.formatOnSave": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false
+    },
+    "stylua.configPath": ".stylua.toml",
+    "stylua.targetReleaseVersion": "v2.6.0",
+    "stylua.disableVersionCheck": true,
+    "Lua.format.enable": false
+}
