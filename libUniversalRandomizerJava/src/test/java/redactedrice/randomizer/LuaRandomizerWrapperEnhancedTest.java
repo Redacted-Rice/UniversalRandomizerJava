@@ -83,8 +83,10 @@ public class LuaRandomizerWrapperEnhancedTest {
 
     @Test
     public void testExecuteModuleWithTableOfListsArguments() {
-        GroupedTestEntity warrior = new GroupedTestEntity("warrior", 100);
-        GroupedTestEntity mage = new GroupedTestEntity("mage", 100);
+        // Starting hp not in either pool
+        final int unassignedHealth = 110;
+        GroupedTestEntity warrior = new GroupedTestEntity("warrior", unassignedHealth);
+        GroupedTestEntity mage = new GroupedTestEntity("mage", unassignedHealth);
 
         JavaContext context = new JavaContext();
         context.register("entities", Arrays.asList(warrior, mage));
@@ -103,8 +105,8 @@ public class LuaRandomizerWrapperEnhancedTest {
                 "Execution should succeed: " + result.getErrorMessage());
         assertTrue(healthPools.get("warrior").contains(warrior.getHealth()));
         assertTrue(healthPools.get("mage").contains(mage.getHealth()));
-        assertNotEquals(100, warrior.getHealth());
-        assertNotEquals(100, mage.getHealth());
+        assertNotEquals(unassignedHealth, warrior.getHealth());
+        assertNotEquals(unassignedHealth, mage.getHealth());
     }
 
     @Test
@@ -236,7 +238,8 @@ public class LuaRandomizerWrapperEnhancedTest {
         assertEquals(4, flagEnumDef.getValue("FLAG_FOUR").intValue()); // Non-sequential!
         assertEquals(8, flagEnumDef.getValue("FLAG_EIGHT").intValue()); // Non-sequential!
 
-        // Verify that the enum value was correctly converted from Lua string to Java enum
+        // Verify that the enum value was correctly converted from Lua string to Java
+        // enum
         assertNotNull(testEntity.getFlag(), "FlagEnum value should have been set by Lua module");
         assertEquals(FlagEnum.FLAG_FOUR, testEntity.getFlag(),
                 "FlagEnum should be FLAG_FOUR (converted from string 'FLAG_FOUR' in Lua)");
@@ -285,7 +288,8 @@ public class LuaRandomizerWrapperEnhancedTest {
 
     @Test
     public void testEnumExtensionFromJava() {
-        // Create a new registry for this test because the original enum will already be extended
+        // Create a new registry for this test because the original enum will already be
+        // extended
         // by the lua version of this test on loading the file
         EnumRegistry testRegistry = new EnumRegistry();
         testRegistry.registerEnum("EntityType", EntityType.class);

@@ -28,14 +28,14 @@ return {
         expect = {
             {
                 name = "Hero",
-                type = "RANGER",
+                type = "ROGUE",
                 tags = fields.tags({ { label = "veteran" }, { label = "scout" } }),
                 ranks = fields.ranks({ { label = "captain" } }),
                 perkRanks = fields.perkRanks({ melee = 2, range = 1 }),
             },
             {
                 name = "Mage",
-                type = "RANGER",
+                type = "ROGUE",
                 tags = fields.tags({ { label = "arcane" } }),
                 ranks = fields.ranks({ { label = "adept" } }),
                 perkRanks = fields.perkRanks({ arcane = 3 }),
