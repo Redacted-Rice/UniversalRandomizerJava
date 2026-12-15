@@ -26,7 +26,6 @@ val styluaRoots =
         "libUniversalRandomizerJava/src/test",
         "appExample/lua_modules",
         "appExample/script_tests",
-        "appExample/randomizer",
     )
 
 abstract class InstallStyluaTask : DefaultTask() {
