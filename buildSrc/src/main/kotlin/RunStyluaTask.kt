@@ -31,6 +31,17 @@ abstract class RunStyluaTask : DefaultTask() {
 
     @TaskAction
     fun runStylua() {
+        val rootDir = projectRoot.asFile.get()
+        val existingRoots =
+            luaPathRoots.get().filter { relative ->
+                rootDir.resolve(relative).isDirectory
+            }
+        if (existingRoots.isEmpty()) {
+            error(
+                "No StyLua path roots exist under ${rootDir.absolutePath}. " +
+                    "Configured roots: ${luaPathRoots.get()}",
+            )
+        }
         val command =
             buildList {
                 add(styluaExe.get().asFile.absolutePath)
@@ -39,10 +50,10 @@ abstract class RunStyluaTask : DefaultTask() {
                 }
                 add("--config-path")
                 add(styluaToml.get().asFile.absolutePath)
-                addAll(luaPathRoots.get())
+                addAll(existingRoots)
             }
         execOperations.exec {
-            workingDir = projectRoot.asFile.get()
+            workingDir = rootDir
             commandLine(command)
         }
     }
